@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="活俠傳秘笈" />
+  <meta name="theme-color" content="#a82a2a" />
+  <title>《活俠傳》實戰遊玩秘笈</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --card: #fffdf9;
+      --content: #f1ece2;
+      --border: #dfd6c7;
+      --fg: #1f1b16;
+      --muted: #62584c;
+      --primary: #b02e2e;
+      --primary-fg: #ffffff;
+      --success: #1f7a4c;
+      --warning: #b36b00;
+      --error: #c22b2b;
+      --info: #2563a8;
+      --shadow: 0 2px 10px rgba(31, 27, 22, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #141311;
+      --card: #1d1b18;
+      --content: #26231e;
+      --border: #38332b;
+      --fg: #f3eee5;
+      --muted: #b0a596;
+      --primary: #e05252;
+      --primary-fg: #ffffff;
+      --success: #45c282;
+      --warning: #f0a83a;
+      --error: #f26464;
+      --info: #68a6f0;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: calc(20px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+      }
+    }
+
+    .stack-lg > * + * { margin-top: 16px; }
+    .stack-md > * + * { margin-top: 12px; }
+    .stack-sm > * + * { margin-top: 8px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 20px; }
+    }
+
+    .subcard {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .soft-primary {
+      background: color-mix(in srgb, var(--primary) 11%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+    .soft-success {
+      background: color-mix(in srgb, var(--success) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 34%, transparent);
+    }
+    .soft-warning {
+      background: color-mix(in srgb, var(--warning) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 36%, transparent);
+    }
+    .soft-error {
+      background: color-mix(in srgb, var(--error) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 36%, transparent);
+    }
+    .soft-info {
+      background: color-mix(in srgb, var(--info) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--info) 34%, transparent);
+    }
+
+    .c-primary { color: var(--primary); }
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+    .c-error { color: var(--error); }
+    .c-info { color: var(--info); }
+    .c-muted { color: var(--muted); }
+
+    h1 { font-size: 1.45rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    h2 { font-size: 1.12rem; font-weight: 750; margin: 0; }
+    h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+    p { margin: 0; }
+    ul { margin: 0; padding-left: 18px; }
+    li + li { margin-top: 5px; }
+
+    .text-sm { font-size: 0.9rem; }
+    .text-xs { font-size: 0.82rem; }
+    .font-bold { font-weight: 700; }
+    .font-semi { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 14px; }
+
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-5 { grid-template-columns: 1fr; }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-sq {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    /* Sticky Top Nav for effortless iPad tab switching */
+    .header-card {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+    }
+
+    .tab-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 650;
+      transition: all 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .pill-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 0.85rem;
+      font-weight: 550;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .pill-btn[data-active="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .sim-btn {
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .sim-btn:active { transform: scale(0.97); }
+
+    .hidden { display: none !important; }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    thead th {
+      background: var(--content);
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tc { text-align: center; }
+    .nowrap { white-space: nowrap; }
+
+    .range-slider {
+      width: 160px;
+      height: 28px;
+      accent-color: var(--primary);
+    }
+
+    .result-box {
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .inner-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .ipad-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+    }
+
+    .step-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .rm-btn {
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container stack-lg">
+
+    <!-- iPad Add-to-Home-Screen Tip (auto-hides if installed as standalone PWA or dismissed) -->
+    <div id="ipad-tip" class="ipad-tip soft-info">
+      <div>
+        <strong class="c-info">📱 iPad 免傳檔小技巧：</strong>
+        <span class="c-muted">點選 Safari <strong>「分享 ⬆️ → 加入主畫面」</strong>，就能像專屬 App 一樣全螢幕開啟且支援離線查閱！</span>
+      </div>
+      <button id="dismiss-tip" class="icon-btn" aria-label="關閉提示">知道了</button>
+    </div>
+
+    <!-- Header & Sticky Nav -->
+    <header class="card header-card stack-md">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="stack-sm">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="badge soft-primary c-primary">唐門實戰手冊</span>
+            <span class="text-xs c-muted">戰鬥 × 日常養成 × 決策邏輯</span>
+          </div>
+          <h1>《活俠傳》遊玩秘笈</h1>
+          <p class="text-xs c-muted">核心口訣：<strong style="color: var(--fg);">心相保 65・開局先打鐵・性情定流派</strong></p>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="切換深淺色主題">🌙 深色模式</button>
+      </div>
+
+      <nav class="tab-strip" role="tablist" aria-label="秘笈分頁">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="compass">🧭 當下決策羅盤</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="duel">⚔️ 決鬥對策室</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="campaign">🛡️ 戰役團戰指南</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="daily">📅 日常與心相循環</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="forge">⚒️ 鍛造與商店必買</button>
+      </nav>
+    </header>
+
+    <!-- ==================== TAB 1: 當下決策羅盤 ==================== -->
+    <section id="tab-compass" class="tab-panel stack-lg">
+      <div class="card stack-md">
+        <div>
+          <h2>現在應該做什麼？互動決策羅盤</h2>
+          <p class="text-xs c-muted" style="margin-top:4px;">點選目前的遊戲時期、心相狀態與急迫目標，立刻看最佳行動與底層理由（自動記憶設定）。</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="stack-sm">
+            <div class="text-xs font-bold c-muted">1. 你現在在哪個時期？</div>
+            <div class="flex flex-col gap-1" id="compass-stage">
+              <button class="pill-btn" data-active="true" data-val="y1_early">第一年初期（4月～7月・拓荒打底）</button>
+              <button class="pill-btn" data-active="false" data-val="y1_late">第一年中後期（8月～年底・備戰擴張）</button>
+              <button class="pill-btn" data-active="false" data-val="y2">第二年（留學外派 / 留守唐門）</button>
+              <button class="pill-btn" data-active="false" data-val="y3">第三年～終盤（武林大會 / 唐門危機）</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="text-xs font-bold c-muted">2. 你現在的心相是多少？</div>
+            <div class="flex flex-col gap-1" id="compass-mood">
+              <button class="pill-btn" data-active="true" data-val="high">😄 高心相（65–100・綠色笑臉）</button>
+              <button class="pill-btn" data-active="false" data-val="mid">😐 一般心相（33–64・平靜）</button>
+              <button class="pill-btn" data-active="false" data-val="low">😰 低心相（0–32・憂鬱/危險區）</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="text-xs font-bold c-muted">3. 你現在最缺什麼？</div>
+            <div class="flex flex-col gap-1" id="compass-goal">
+              <button class="pill-btn" data-active="true" data-val="duel">⚔️ 單挑打不贏（補決鬥戰力）</button>
+              <button class="pill-btn" data-active="false" data-val="campaign">🛡️ 團戰會被淹沒（補戰役戰力）</button>
+              <button class="pill-btn" data-active="false" data-val="money">💰 缺錢買四師兄限時秘笈</button>
+              <button class="pill-btn" data-active="false" data-val="stats">📜 缺屬性/修養/道德/門派發展</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="compass-result" class="result-box soft-primary stack-md"></div>
+      </div>
+
+      <div class="card stack-md">
+        <h3>玩《活俠傳》必記的六大底層鐵律</h3>
+        <div class="grid grid-3 text-sm">
+          <div class="subcard stack-sm">
+            <div class="font-bold c-success">鐵律 1：心相 ≥ 65 才做高收益行動</div>
+            <p class="text-xs c-muted">後山練武、鍛冶場打鐵、煉丹房煉丹在心相 ≥ 65（笑臉）時，點數從 <strong>5 點暴增為 8 點（+60%）</strong>！反之 ≤ 32 容易大失敗甚至進生死簿。</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="font-bold c-primary">鐵律 2：前期「打鐵」性價比大於練功</div>
+            <p class="text-xs c-muted">裝備數值立刻生效，且<strong>全唐門弟子都會共享你的鍛造裝備與煉丹毒藥</strong>！把唐門菁英小劍與護心鏡升滿，決鬥和團戰直接脫胎換骨。</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="font-bold c-warning">鐵律 3：決鬥回氣看「性情」，戰役看「內力」</div>
+            <p class="text-xs c-muted">新手常誤以為內力高決鬥就能狂放大絕，其實<strong>決鬥回氣只看性情</strong>（莽夫+7、懦夫+3）；內力只決定<strong>戰役翻滾與絕招 CD</strong>。</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="font-bold c-error">鐵律 4：打鐵會扣「修養」，務必定期回補</div>
+            <p class="text-xs c-muted">狂打鐵會讓修養一路掉到「暴躁/瘋狂」，決鬥容易被嘴攻激怒（強制捅人），對話選項也會變暴躁。靠<strong>喝茶、正心堂、乖乖水</strong>拉回修養。</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="font-bold c-info">鐵律 5：四師兄「分批買滿 1000 兩」最省錢</div>
+            <p class="text-xs c-muted">每離開商店時累計交易滿 1000 兩，四師兄好感 +1，而每 1 點好感全商品永久便宜 0.5%。買大筆秘笈前分批退出再進，越買越便宜。</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div class="font-bold c-success">鐵律 6：好感與關鍵事件永遠高於無腦刷數值</div>
+            <p class="text-xs c-muted">戰力只要「穩贏劇情戰」就夠，別為多 5 點屬性錯過心上人或限時事件；打不過時<strong>先存檔，投降有時也是專屬劇情分支</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 決鬥對策室 ==================== -->
+    <section id="tab-duel" class="tab-panel hidden stack-lg">
+      <div class="card stack-md">
+        <div>
+          <h2>決鬥出招決策器（這回合該按哪個鍵？）</h2>
+          <p class="text-xs c-muted" style="margin-top:4px;">點選「我方性情」與「當下戰況」，直接給你最優指令與底層判定理由。</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="stack-sm">
+            <div class="text-xs font-bold c-muted">我方性情（決定流派與耗氣）</div>
+            <div class="flex flex-wrap gap-1" id="duel-temper">
+              <button class="pill-btn" data-active="true" data-val="mangfu">🔥 莽夫 / 勇敢（捅人絕招流）</button>
+              <button class="pill-btn" data-active="false" data-val="mid">⚖️ 中庸（均衡隨機應變）</button>
+              <button class="pill-btn" data-active="false" data-val="nuofu">🧪 謹慎 / 懦夫（暗器毒殺嘴攻流）</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="text-xs font-bold c-muted">敵方當前狀態 / 傾向</div>
+            <div class="flex flex-wrap gap-1" id="duel-situation">
+              <button class="pill-btn" data-active="true" data-val="opening">🎯 開局 / 敵方氣少</button>
+              <button class="pill-btn" data-active="false" data-val="enemy_ult">⚡ 敵方氣快滿 / 準備放絕招</button>
+              <button class="pill-btn" data-active="false" data-val="enemy_angry">😡 敵方處於「憤怒」狀態</button>
+              <button class="pill-btn" data-active="false" data-val="enemy_yingshang">😤 敵方剛中暗器（莽夫/勇敢）</button>
+              <button class="pill-btn" data-active="false" data-val="enemy_turtle">🐢 敵方愛備揍 / 嘴攻拖回合</button>
+              <button class="pill-btn" data-active="false" data-val="my_ult">💥 我方氣夠放絕招，準備收頭</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="duel-advice" class="result-box soft-primary stack-sm"></div>
+      </div>
+
+      <div class="card stack-md">
+        <h3>五指令出招優先度與相剋機制</h3>
+        <div class="grid grid-5 text-xs">
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🗡️ 捅人</span>
+              <span class="badge-sq soft-error c-error">剋 嘴攻</span>
+            </div>
+            <p class="c-muted"><strong>優先度高於嘴攻</strong>（就算捅人失敗也會打斷嘴攻！）。命中後依對手性情機率造成「膽怯」。</p>
+            <div class="c-warning font-semi">怕：暗器打斷、絕招壓制</div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🎯 暗器</span>
+              <span class="badge-sq soft-info c-info">剋 嘴攻/捅人</span>
+            </div>
+            <p class="c-muted"><strong>先手打斷嘴攻與捅人</strong>並疊加血毒/神經毒。但若暗器失敗，對方招式會照常打出。</p>
+            <div class="c-warning font-semi">注意：莽夫/勇敢中暗器下回合獲「迎難而上」（免打斷）；中庸～懦夫獲「提防暗器」</div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🗣️ 嘴攻</span>
+              <span class="badge-sq soft-success c-success">剋 備揍/絕招</span>
+            </div>
+            <p class="c-muted">成功<strong>吸對方 4–13 氣</strong>（0氣也能吸！），大幅降低敵方絕招命中與傷害，並依對方修養機率觸發「憤怒」。</p>
+            <div class="c-warning font-semi">怕：捅人、暗器先手打斷；互嘴比嘴力高低</div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🛡️ 備揍</span>
+              <span class="badge-sq soft-primary c-primary">防禦回氣</span>
+            </div>
+            <p class="c-muted">減少傷害（吃護心鏡減免）、仍有機率迴避，且<strong>挨打觸發「備揍回氣」</strong>（懦夫/謹慎 +5 氣）。</p>
+            <div class="c-warning font-semi">怕：嘴攻白嫖吸氣 + 激怒</div>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">💥 絕招</span>
+              <span class="badge-sq soft-warning c-warning">剋 捅人/暗器</span>
+            </div>
+            <p class="c-muted">除對上嘴攻外必成功！分<strong>境界一/二/三</strong>。<strong>任一方放絕招時，雙方本回合不會因挨打回氣。</strong></p>
+            <div class="c-warning font-semi">注意：雙方同放絕招對撞，輸方「虛脫」2回合傷害 -90%！</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <div>
+          <h3>性情 × 氣量完整對照表（為什麼「性情」決定流派）</h3>
+          <p class="text-xs c-muted" style="margin-top:4px;">決鬥回氣完全看性情而非內力！點擊戰鬥介面人物頭像旁資訊可偷看敵方性情與修養。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目 \ 性情區間</th>
+                <th class="tc">🔥 莽夫 (80–100)</th>
+                <th class="tc">勇敢 (60–79)</th>
+                <th class="tc">中庸 (40–59)</th>
+                <th class="tc">謹慎 (20–39)</th>
+                <th class="tc">🧪 懦夫 (0–19)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semi">每回合自然回氣</td>
+                <td class="tc font-bold c-success">+7</td>
+                <td class="tc">+6</td>
+                <td class="tc">+5</td>
+                <td class="tc">+4</td>
+                <td class="tc c-muted">+3</td>
+              </tr>
+              <tr>
+                <td class="font-semi">🗡️ 捅人耗氣</td>
+                <td class="tc font-bold c-success">-5</td>
+                <td class="tc">-6</td>
+                <td class="tc">-7</td>
+                <td class="tc">-7</td>
+                <td class="tc c-error">-8</td>
+              </tr>
+              <tr>
+                <td class="font-semi">🎯 暗器耗氣</td>
+                <td class="tc c-error">-10</td>
+                <td class="tc">-7</td>
+                <td class="tc">-7</td>
+                <td class="tc font-bold c-success">-5</td>
+                <td class="tc font-bold c-success">-3</td>
+              </tr>
+              <tr>
+                <td class="font-semi">🗣️ 嘴攻耗氣</td>
+                <td class="tc c-error">-3</td>
+                <td class="tc">-1</td>
+                <td class="tc">0</td>
+                <td class="tc font-bold c-success">+2（反回氣!）</td>
+                <td class="tc font-bold c-success">+3（反回氣!）</td>
+              </tr>
+              <tr>
+                <td class="font-semi">🛡️ 備揍耗氣 / 挨打回氣</td>
+                <td class="tc c-muted">-6 / +1</td>
+                <td class="tc">-4 / +2</td>
+                <td class="tc">-3 / +3</td>
+                <td class="tc font-bold c-success">-3 / +5</td>
+                <td class="tc font-bold c-success">-2 / +5</td>
+              </tr>
+              <tr>
+                <td class="font-semi">被捅回氣 / 被暗器回氣</td>
+                <td class="tc"><span class="font-bold c-success">+4</span> / <span class="c-error">-3</span></td>
+                <td class="tc">+3 / +2</td>
+                <td class="tc">+2 / 0</td>
+                <td class="tc">+1 / +1</td>
+                <td class="tc">0 / +1</td>
+              </tr>
+              <tr>
+                <td class="font-semi">💥 絕招（境界 1 / 2 / 3）</td>
+                <td class="tc font-mono">-30 / -50 / -72</td>
+                <td class="tc font-mono">-32 / -48 / -60</td>
+                <td class="tc font-mono">-36 / -50 / -60</td>
+                <td class="tc font-mono">-38 / -50 / -58</td>
+                <td class="tc font-mono">-40 / -52 / -60</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-3 text-xs">
+          <div class="result-box soft-error stack-sm">
+            <div class="font-bold c-error">🔥 莽夫「捅人絕招流」</div>
+            <p class="c-muted"><strong>為何強：</strong>捅人只花 5 氣、每回合回 7 氣，越打氣越多，挨捅還 +4 氣！中暗器觸發「迎難而上」不怕下回合打斷且不膽怯。</p>
+            <p><strong>核心配置：</strong>唐門菁英小劍（後期瀝泉/完竟劍）+ 高刀劍/拳掌武學 + 流星劍譜。</p>
+          </div>
+          <div class="result-box soft-info stack-sm">
+            <div class="font-bold c-info">🧪 懦夫／謹慎「暗器毒殺嘴攻流」</div>
+            <p class="c-muted"><strong>為何強：</strong>暗器只花 3–5 氣，嘴攻<strong>白賺 +2/+3 氣外加偷敵方 4–13 氣</strong>！備揍挨打淨賺氣，能越級磨死數值遠高於你的大 Boss！</p>
+            <p><strong>核心配置：</strong>飛梭/無形箭 + 三陰蟲草膠/彼岸仙香 + 論語/戰神語錄 + 護心鏡。</p>
+          </div>
+          <div class="result-box soft-warning stack-sm">
+            <div class="font-bold c-warning">☠️ 毒素三段門檻（每回合扣對手雙抗）</div>
+            <ul class="c-muted">
+              <li><strong>血毒：</strong>50→扣5%血｜100→扣10%血+3%氣｜<strong>150→直接扣50%當前血並歸0</strong></li>
+              <li><strong>神經毒：</strong>50→20%失誤｜100→40%失誤全降15%｜<strong>150→100%失誤且受傷×3！</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 戰役團戰指南 ==================== -->
+    <section id="tab-campaign" class="tab-panel hidden stack-lg">
+      <div class="card stack-md">
+        <div>
+          <h2>戰役（團戰）為什麼常打輸？先搞懂 3 個底層真相</h2>
+          <p class="text-xs c-muted" style="margin-top:4px;">團戰操作容易混亂，但其實「開打前的門派準備」就決定了 80% 勝負！</p>
+        </div>
+
+        <div class="grid grid-3 text-xs">
+          <div class="result-box soft-primary stack-sm">
+            <div class="font-bold text-sm c-primary">真相 1：唐門弟子共享你的裝備！</div>
+            <p class="c-muted">你在鍛冶場做的<strong>防具、武器、暗器</strong>與煉丹房的<strong>毒藥</strong>，會直接裝備到所有參戰唐門弟子身上！把護心鏡升滿，等於全軍每個人多 100 血 + 防禦 Lv5。</p>
+          </div>
+          <div class="result-box soft-success stack-sm">
+            <div class="font-bold text-sm c-success">真相 2：內力決定翻滾與絕招 CD</div>
+            <p class="c-muted">戰役裡趙活的「氣力回復速度」只受<strong>內力屬性</strong>影響。內力越高，翻滾躲集火與放絕招清場的冷卻就越短，生存力翻倍。</p>
+          </div>
+          <div class="result-box soft-warning stack-sm">
+            <div class="font-bold text-sm c-warning">真相 3：門人數量與向心力 = 兵力</div>
+            <p class="c-muted">平時顧好向心、擴大門派規模、拉攏同盟，戰役場上的友軍才扛得住，不會開局十秒內師兄弟死光留你一打二十。</p>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <h3>戰役必勝備戰優先順序</h3>
+          <div class="stack-sm text-xs">
+            <div class="subcard flex flex-wrap items-start gap-2">
+              <span class="badge-sq soft-error c-error">T0 必升</span>
+              <div style="flex:1; min-width:220px;">
+                <div class="font-bold text-sm">防具：唐門制服 Lv10 → 護心鏡 Lv10（全體血量 +100、防禦 Lv5）</div>
+                <p class="c-muted"><strong>為什麼：</strong>全遊戲團戰性價比最高投資！升滿後前中期團戰自家師兄弟硬到像鋼鐵人，趙活外圍收割撿錢就能穩贏。</p>
+              </div>
+            </div>
+            <div class="subcard flex flex-wrap items-start gap-2">
+              <span class="badge-sq soft-info c-info">T1 核心</span>
+              <div style="flex:1; min-width:220px;">
+                <div class="font-bold text-sm">武器：唐門菁英小劍 Lv10（近戰 75 / 爆擊 25%）+ 平射暗器（鐵橄欖 / 無形箭）</div>
+                <p class="c-muted"><strong>為什麼：</strong>全體近戰與遠程輸出同步飆升。鐵橄欖平射 65 傷 + 35% 爆擊穩定；無形箭附帶雙異常控場極強。</p>
+              </div>
+            </div>
+            <div class="subcard flex flex-wrap items-start gap-2">
+              <span class="badge-sq soft-success c-success">T2 控場</span>
+              <div style="flex:1; min-width:220px;">
+                <div class="font-bold text-sm">毒藥：三陰蟲草膠 / 彼岸仙香（全體中毒 + 麻痺 Lv2–3 &amp; 雙抗）</div>
+                <p class="c-muted"><strong>為什麼：</strong>混戰中全體師兄弟的暗器帶麻痺與血毒，敵方大軍集體定身掉血，容錯率大增。</p>
+              </div>
+            </div>
+            <div class="subcard flex flex-wrap items-start gap-2">
+              <span class="badge-sq soft-warning c-warning">T3 戰術</span>
+              <div style="flex:1; min-width:220px;">
+                <div class="font-bold text-sm">秘笈技能：《孫子兵法》（戰術 Lv5）、《金鐘罩》（戰役金剛罩）、《備急千金要方》（徐如林）</div>
+                <p class="c-muted"><strong>為什麼：</strong>戰術等級強化全戰役戰術技能，且<strong>戰術 ≥ 5 是建立西武林盟的硬門檻</strong>；金鐘罩開盾在團戰極度保命。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 text-xs">
+          <div class="subcard stack-sm">
+            <div class="font-bold text-sm">🎮 實戰操作心法</div>
+            <ul class="c-muted">
+              <li><strong>別往人堆正中央衝：</strong>繞側翼或外圍，讓穿護心鏡的友軍頂前線，你從側面偷刀、丟平射暗器收殘血。</li>
+              <li><strong>氣力留給翻滾保命：</strong>血量低於一半別硬拼，靠翻滾拉開距離等回氣或撿地上補品。</li>
+              <li><strong>絕招留給敵方精英/將領：</strong>小兵交給師兄弟消耗，絕招拿來秒殺或打殘敵方核心高手。</li>
+              <li><strong>打不過先看是否劇情殺：</strong>戰前存檔；部分戰役投降會開啟不同分支，不必死磕。</li>
+            </ul>
+          </div>
+          <div class="result-box soft-error stack-sm">
+            <div class="font-bold text-sm c-error">⚠️ 戰役兩大「害死自己人」裝備地雷</div>
+            <ul class="c-muted">
+              <li><strong>💣 雷火彈（拋射）：</strong>滿級拋射傷害 100、範圍 2，但<strong>對我方友軍傷害同樣超高！</strong>胡亂往混戰人堆丟常常把自家師兄弟全炸飛。</li>
+              <li><strong>🕸️ 神奇球（拋射）：</strong>決鬥雖能上 30 血毒，但在<strong>戰役中會絆住你自己</strong>，走位瞬間卡死被圍毆，極度慎用！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 日常與心相循環 ==================== -->
+    <section id="tab-daily" class="tab-panel hidden stack-lg">
+      <div class="card stack-md">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2>心相循環試算器（為什麼 65 是黃金生死線？）</h2>
+            <p class="text-xs c-muted" style="margin-top:4px;">點選下方行動排入本旬行程，檢查每一步是否吃到 <strong>心相 ≥ 65（+3 點紅利）</strong> 或掉進 <strong>≤ 32 危險區</strong>。</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button class="icon-btn preset-btn" data-preset="forge_train">範本：打鐵×2→練武→休</button>
+            <button class="icon-btn preset-btn" data-preset="money_tea">範本：行商→打鐵→喝茶</button>
+            <button class="icon-btn preset-btn" data-preset="clear">清空重排</button>
+          </div>
+        </div>
+
+        <div class="subcard flex flex-wrap items-center gap-2 text-xs">
+          <label class="font-bold c-muted flex items-center gap-2">
+            起始心相：
+            <input id="init-mood" type="range" min="0" max="100" value="100" class="range-slider" />
+            <span id="init-mood-val" class="font-mono font-bold text-sm" style="color:var(--fg); min-width:30px;">100</span>
+          </label>
+          <span id="init-mood-badge" class="badge"></span>
+        </div>
+
+        <div class="stack-sm">
+          <div class="text-xs font-bold c-muted">點擊加入行動（最多 6 步）：</div>
+          <div class="flex flex-wrap gap-1" id="sim-actions"></div>
+        </div>
+
+        <div id="sim-timeline" class="stack-sm"></div>
+      </div>
+
+      <div class="card stack-md">
+        <h3>回心相方式 CP 值與副作用排行（去男弟子房休息前必看）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方式 / 道具</th>
+                <th class="tc">心相回復</th>
+                <th class="tc">原價 / 成本</th>
+                <th>額外效果 / 限制</th>
+                <th>為什麼選它？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold c-success nowrap">🌸 色紙（休息→摺紙）</td>
+                <td class="tc font-bold c-success">+70</td>
+                <td class="tc nowrap">50 兩</td>
+                <td>限<strong>心上人為小師妹</strong>（否則變心+2）</td>
+                <td class="c-muted">小師妹線最強神物，50兩直接拉滿！</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-primary nowrap">🎋 甘蔗（休息→飲食）</td>
+                <td class="tc font-bold c-primary">+50</td>
+                <td class="tc nowrap">50 兩</td>
+                <td>無副作用，每月限購 10 根</td>
+                <td class="c-muted">非小師妹線最便宜萬用的日常補給。</td>
+              </tr>
+              <tr>
+                <td class="font-bold nowrap">🍵 納溪梅嶺 / 蒙頂露芽</td>
+                <td class="tc font-bold">+60</td>
+                <td class="tc nowrap">300 兩</td>
+                <td class="c-success font-semi">修養 +1</td>
+                <td class="c-muted">打鐵狂扣修養時，喝茶休息一舉兩得！</td>
+              </tr>
+              <tr>
+                <td class="font-bold nowrap">🍵 峨嵋雪芽</td>
+                <td class="tc font-bold">+60</td>
+                <td class="tc nowrap">500 兩</td>
+                <td class="c-success font-semi">修養 +2</td>
+                <td class="c-muted">中後期有錢時快速衝君子修養最佳茶品。</td>
+              </tr>
+              <tr>
+                <td class="font-bold nowrap">🧪 乖乖水（煉丹靈丹）</td>
+                <td class="tc font-bold">+50</td>
+                <td class="tc nowrap">15煉丹/300兩</td>
+                <td class="c-success font-semi">修養+5、性情-2、向心+3、陰陽-10</td>
+                <td class="c-muted">狂打鐵掉修養又不想變莽夫的終極解藥。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">🛏️ 單純睡覺（男弟子房）</td>
+                <td class="tc">+40</td>
+                <td class="tc nowrap">免費</td>
+                <td>低機率觸發好感/特殊休息事件</td>
+                <td class="c-muted">前期窮到沒錢買甘蔗時用；有錢還是吃道具划算。</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">♨️ 泡溫泉（外堡設施）</td>
+                <td class="tc">+70</td>
+                <td class="tc nowrap">需先建溫泉</td>
+                <td class="c-error font-semi">5% 涼棚垮掉直接溺死（生死簿70）</td>
+                <td class="c-muted">免費大回心相兼觸發事件，記得先存檔！</td>
+              </tr>
+              <tr>
+                <td class="font-semi nowrap">👀 女弟子房（埋伏）</td>
+                <td class="tc">+80</td>
+                <td class="tc nowrap">免費</td>
+                <td class="c-error font-semi">道德-2、性情-1、有機率吊打或摔死(輕功&lt;30)</td>
+                <td class="c-muted">僅推薦要壓低道德/性情走懦夫惡棍流時使用。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3>唐門日常活動選擇全指南（依目的篩選）</h3>
+          <div class="flex flex-wrap gap-1" id="facility-filters">
+            <button class="pill-btn" data-active="true" data-val="all">全部</button>
+            <button class="pill-btn" data-active="false" data-val="power">衝戰力</button>
+            <button class="pill-btn" data-active="false" data-val="money">賺錢/門派</button>
+            <button class="pill-btn" data-active="false" data-val="stats">補屬性/修養</button>
+          </div>
+        </div>
+        <div id="facility-grid" class="grid grid-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 鍛造與商店必買 ==================== -->
+    <section id="tab-forge" class="tab-panel hidden stack-lg">
+      <div class="card stack-md">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2>鍛冶場 &amp; 煉丹房最優投資路線</h2>
+            <p class="text-xs c-muted" style="margin-top:4px;">別把珍貴行動點浪費在低效升級——只點「性價比最高且全體受惠」的節點！</p>
+          </div>
+          <span class="badge-sq soft-success c-success">💡 取消開發退還 90% 點數與 90% 銀兩</span>
+        </div>
+
+        <div class="grid grid-2 text-xs">
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🛡️ 防具路線（最高優先）</span>
+              <span class="badge-sq soft-error c-error">團戰＆決鬥核心</span>
+            </div>
+            <div class="inner-card font-mono">唐門制服 Lv10 (59點/1,770兩) → <strong>護心鏡 Lv10</strong> (80點/4,000兩)</div>
+            <p class="c-muted"><strong>滿級護心鏡：</strong>決鬥 <strong>+300 血 / +50 備揍減免</strong>；戰役 <strong>全體 +100 血 / 防禦 Lv5</strong>。</p>
+            <p class="c-muted"><strong>為什麼不走輕量化？</strong>護心鏡對一周目容錯率是壓倒性的；除非郁竹線拿「烏蠶寶衣」，否則一路穿到破關！</p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🗡️ 武器路線（開局即衝）</span>
+              <span class="badge-sq soft-info c-info">性價比之王</span>
+            </div>
+            <div class="inner-card font-mono">唐門小劍 Lv5 (19點) → <strong>唐門菁英小劍 Lv10</strong> (68點/3,400兩)</div>
+            <p class="c-muted"><strong>滿級菁英小劍：</strong>決鬥 <strong>捅人+50 / 爆擊骰15</strong>；戰役 <strong>近戰75 / 爆擊25%</strong>。</p>
+            <p class="c-muted"><strong>為何不必急換「唐門傳承小劍」？</strong>傳承小劍固定傷害較低(30傷/40骰)又吃80點與6,400兩，性價比不如升暗器；特殊線的<strong>瀝泉小劍(85傷)</strong>或<strong>完竟劍(100傷)</strong>才值得換。</p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🎯 暗器路線（依流派二選一）</span>
+              <span class="badge-sq soft-warning c-warning">暗器流必升</span>
+            </div>
+            <ul class="c-muted">
+              <li><strong>毒殺控場（平射）：</strong>脫手鏢 Lv5 → <strong>飛梭 Lv10</strong>（血毒20/神經毒20/命中+15）→ 規模3進階 <strong>無形箭</strong>（30傷+雙毒20）</li>
+              <li><strong>純直傷穩定（平射）：</strong>脫手鏢 Lv10 → <strong>鐵橄欖 Lv10</strong>（決鬥50傷、戰役65傷/35%爆擊）</li>
+              <li><strong>拋射爆發：</strong>鞭炮 Lv5 → 流星箭 Lv10 → <strong>雷火彈 Lv10</strong>（決鬥80傷+20骰，團戰注意友傷！）</li>
+            </ul>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">🧪 煉丹毒藥（配合暗器與團戰）</span>
+              <span class="badge-sq soft-success c-success">雙毒＋雙抗</span>
+            </div>
+            <div class="inner-card font-mono">赤煉砂 Lv10 → 三陰蟲草膠 (規模2) → <strong>彼岸仙香</strong> (規模3)</div>
+            <p class="c-muted"><strong>滿級彼岸仙香：</strong>決鬥 <strong>血毒50 / 神經毒40 / 雙抗35</strong>；戰役 <strong>全體中毒＆麻痺 Lv3</strong>。</p>
+            <p class="c-muted"><strong>為何值得點？</strong>莽夫流前期點赤煉砂/烏水仙補雙抗防毒殺；暗器流靠煉丹毒藥把神經毒推上 150 麻痺斬殺線！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2>四師兄商店：限時必買秘笈與省錢採購法</h2>
+            <p class="text-xs c-muted" style="margin-top:4px;">商品每月上旬換貨，許多關鍵秘笈<strong>過期就下架</strong>！</p>
+          </div>
+          <div class="flex flex-wrap gap-1" id="shop-filters">
+            <button class="pill-btn" data-active="true" data-val="all">全部時期</button>
+            <button class="pill-btn" data-active="false" data-val="always">每月常駐</button>
+            <button class="pill-btn" data-active="false" data-val="y1">第一年必搶</button>
+            <button class="pill-btn" data-active="false" data-val="y2">第二年上架</button>
+            <button class="pill-btn" data-active="false" data-val="y3">第三年爆發</button>
+          </div>
+        </div>
+
+        <div class="result-box soft-warning text-xs stack-sm">
+          <div class="font-bold c-warning">💰 四師兄省錢公式：買價 ＝ 原價 × (1 − 唐惟元好感 ÷ 200)</div>
+          <p class="c-muted">每次離開商店時，累計買賣金額每滿 <strong>1,000 兩</strong>，四師兄好感 <strong>+1</strong>（商品立刻再便宜 0.5%）。買多本秘笈時，<strong>每湊滿 1,000 兩就退出商店再重開</strong>，好感疊高後買 3,000 兩大秘笈可省下好幾百兩！</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>秘笈名稱</th>
+                <th class="tc">上架期間</th>
+                <th class="tc">原價</th>
+                <th class="tc">推薦度</th>
+                <th>效果與為什麼必買</th>
+              </tr>
+            </thead>
+            <tbody id="shop-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== PERSISTENCE & THEME ====================
+    const STORAGE_KEY = 'huoxia_playbook_state_v1';
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    const saved = loadState();
+    function saveState(patch) {
+      Object.assign(saved, patch);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+    }
+
+    // Theme init
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️ 淺色模式' : '🌙 深色模式';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#1d1b18' : '#a82a2a');
+    }
+    const initialTheme = saved.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(initialTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      saveState({ theme: next });
+    });
+
+    // iPad Tip Banner
+    const ipadTip = document.getElementById('ipad-tip');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone || saved.tipDismissed) {
+      ipadTip.classList.add('hidden');
+    }
+    document.getElementById('dismiss-tip').addEventListener('click', () => {
+      ipadTip.classList.add('hidden');
+      saveState({ tipDismissed: true });
+    });
+
+    // Service Worker registration for offline iPad use
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // ==================== TAB SWITCHING ====================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function activateTab(tabId) {
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tabId ? 'true' : 'false'));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tabId));
+      saveState({ activeTab: tabId });
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+    if (saved.activeTab) activateTab(saved.activeTab);
+
+    function bindPillGroup(containerId, initialVal, onChange) {
+      const el = document.getElementById(containerId);
+      const btns = el.querySelectorAll('.pill-btn');
+      if (initialVal) {
+        btns.forEach(b => b.dataset.active = b.dataset.val === initialVal ? 'true' : 'false');
+      }
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.dataset.active = 'false');
+          btn.dataset.active = 'true';
+          onChange(btn.dataset.val);
+        });
+      });
+    }
+
+    // ==================== TAB 1: DECISION COMPASS ====================
+    const compassState = {
+      stage: saved.stage || 'y1_early',
+      mood: saved.mood || 'high',
+      goal: saved.goal || 'duel'
+    };
+
+    function renderCompass() {
+      const { stage, mood, goal } = compassState;
+      const box = document.getElementById('compass-result');
+
+      if (mood === 'low') {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-sq soft-error c-error">🚨 緊急警報：低心相（0–32）</span>
+            <span class="font-bold">立刻停止高消耗活動，馬上去「男弟子房休息」拉高心相！</span>
+          </div>
+          <div class="grid grid-2 text-xs">
+            <div class="inner-card stack-sm">
+              <div class="font-bold c-primary">✅ 現在應該怎麼做</div>
+              <p class="c-muted">
+                1. 優先回男弟子房吃<strong>色紙（+70，限心上人小師妹）</strong>、<strong>甘蔗（+50，50兩）</strong>或<strong>喝茶（+60，補修養）</strong>直接拉回 <strong>65 以上</strong>。<br/>
+                2. 若開局想觸發「男弟子房初識大師兄（心相 ≤ 30）」特殊事件，順路觸發完立刻回血。<br/>
+                3. 手頭完全沒錢沒道具時，選「男弟子房睡覺（+40）」或「鬧市逛街（+20/+30）」止血。
+              </p>
+            </div>
+            <div class="inner-card stack-sm">
+              <div class="font-bold c-error">💡 為什麼不能硬撐著去練功/打鐵？</div>
+              <p class="c-muted">
+                心相 ≤ 32 時不只吃不到 <strong>+3 點紅利</strong>（只拿 5 點超虧），各種設施的<strong>災難事件權重會暴增 +30～+40</strong>！例如後山挑柴會直接「踏崩岩壁」進生死簿 08、打鐵會心有雜念再扣 66 心相、正心堂會燒房子扣 1,000 兩。
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (mood === 'mid') {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-sq soft-warning c-warning">⚠️ 平靜心相（33–64）</span>
+            <span class="font-bold">別浪費在後山練武/打鐵/煉丹！先「補心相上 65」或做「不吃 65 紅利的事」</span>
+          </div>
+          <div class="grid grid-2 text-xs">
+            <div class="inner-card stack-sm">
+              <div class="font-bold c-primary">✅ 現在應該怎麼做</div>
+              <p class="c-muted">
+                • <strong>標準做法：</strong>去男弟子房吃甘蔗/喝茶/摺紙，把心相一口氣拉到 <strong>85–100</strong>，再開始「打鐵/煉丹 → 後山練武」的連續吃滿 65 紅利循環。<br/>
+                • <strong>若本旬只剩 1 動不想睡：</strong>改去<strong>大門行商（賺 1,000–2,000 兩）</strong>、<strong>外堡管家/茶肆</strong>、或<strong>刷關鍵角色好感/逛四師兄商店</strong>。
+              </p>
+            </div>
+            <div class="inner-card stack-sm">
+              <div class="font-bold c-success">💡 為什麼要這麼斤斤計較 65 這條線？</div>
+              <p class="c-muted">
+                在 64 心相去後山練武只有 <strong>5 武學點</strong>，但先花 1 動吃甘蔗拉到 100 後，接下來連續 2～3 動都能拿 <strong>8 點（+60% 效率）</strong>！整個遊戲總行動點有限，維持高心相循環相當於白賺十幾回合進度。
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const adviceMap = {
+        y1_early: {
+          duel: {
+            title: '去鍛冶場猛打鐵（8點/動）！把「唐門小劍 Lv5 → 菁英小劍」與「制服」點起來',
+            how: '1. 高心相優先衝<strong>鍛冶場打鐵</strong>（拿 5+3=8 鍛造點 + 刀劍屬性）。<br/>2. 門派規模升 2 前先把「唐門小劍」點到 Lv5、「唐門制服」往 Lv10 推。<br/>3. 記得找四師兄買《龜息功》《江湖鬼蜮錄》（或留錢給黑衣人骰秘笈後再集中練武）。',
+            why: '開局武學秘笈少、數值低，練 1 次武只加一點點屬性；但打鐵升級武器與防具的數值加成是<strong>立即且巨幅的</strong>，初期靠武器傷害就能一路捅贏山賊與飛石幫。',
+            avoid: '別忘了打鐵會扣「修養」！修養掉太多會變暴躁，記得穿插「正心堂」或去男弟子房喝「納溪梅嶺/蒙頂露芽」拉回來。'
+          },
+          campaign: {
+            title: '全力推進「唐門制服 Lv10 → 護心鏡」開發，並顧好門派貢獻與規模',
+            how: '1. 高心相衝<strong>鍛冶場打鐵</strong>，將防具「唐門制服」推滿 Lv10，等第一年 7 月唐門例會升門派規模 2 後立刻解鎖<strong>護心鏡</strong>。<br/>2. 貢獻不夠 50 擴建規模時，穿插「伙房掌廚（+13貢獻，只扣9心相）」或「講經堂庶務（+12貢獻）」。',
+            why: '戰役團戰所有唐門弟子都穿你研發的防具！早日做出護心鏡，往後每次被圍攻或打丐幫/飛石幫團戰難度直接減半。',
+            avoid: '前期千萬別在鍛冶場點「輕量化」防具分支，點數有限，直衝護心鏡性價比最高。'
+          },
+          money: {
+            title: '去大門「行商」賺第一桶金，並善用四師兄商店分批買法',
+            how: '1. 去<strong>大門 → 行商</strong>（單次 1,000–2,000 兩，還加 16 貢獻、嘴力與名聲！高心相有額外嘴力/名聲加成）。<br/>2. 身上存到 2,000–3,000 兩後去男弟子房找四師兄，<strong>每買滿 1,000 兩就退出再進</strong>刷好感打折。',
+            why: '第一年四月～第二年二月有《龜息功》《八荒奪路逃》《江湖鬼蜮錄》等限時秘笈，加上買甘蔗/色紙回心相與打鐵都要銀兩，前期行商 2–3 次就能讓經濟寬裕。',
+            avoid: '行商身上銀兩 ≥ 3,000 且心相低時容易觸發「賭博輸光(-2,500兩)」，所以一定要保持高心相再去行商！'
+          },
+          stats: {
+            title: '缺學問去「講經堂」，缺修養/內力去「正心堂冥想」，缺輕功/體力去「後山挑柴」',
+            how: '• <strong>學問（學孫子兵法/醫書門檻）：</strong>講經堂庶務（高心相學問+2、修養+1、三師兄好感+1）。<br/>• <strong>修養 &amp; 內力：</strong>正心堂冥想（心相只扣 8–10，高心相內力+2、修養+1）。<br/>• <strong>輕功 &amp; 體力：</strong>後山挑柴（+13貢獻、+體力+輕功+性情）。',
+            why: '很多頂級秘笈（如《孫子兵法》需學問 ≥ 20～80、《備急千金要方》需學問 ≥ 10）卡的是屬性前置，提前在第一年墊高，中後期拿到秘笈才能立刻練。',
+            avoid: '想走「懦夫暗器流」的話，少去後山挑柴（會加性情）；想走「莽夫捅人流」則相反，少去講經堂降性情。'
+          }
+        },
+        y1_late: {
+          duel: {
+            title: '開始「打鐵×2 → 後山練武 → 休息」黃金循環，定型你的戰鬥流派！',
+            how: '1. 規模 2 後立刻把<strong>唐門菁英小劍 Lv10</strong>（捅人流）或<strong>飛梭/鐵橄欖 Lv10</strong>（暗器流）打滿。<br/>2. 在心相 ≥ 65 時去<strong>後山練武（拿 8 武學點）</strong>，主修對應流派秘笈（如點蒼/南宮/江湖鬼蜮錄/論語→戰神語錄）。',
+            why: '第一年下半年起會遇到較強的江湖敵人與第二年留學考核，必須讓「滿級二階武器 + 核心秘笈被動技能」同步成型。',
+            avoid: '切記檢查自己的「性情」！莽夫/勇敢主練捅人絕招；謹慎/懦夫主練暗器嘴攻備揍，不要性情與打法互相矛盾。'
+          },
+          campaign: {
+            title: '護心鏡 Lv10 完工後，補「煉丹毒藥」與「練功場團練」拉向心',
+            how: '1. 先確認<strong>護心鏡 Lv10</strong>完成。<br/>2. 高心相去<strong>煉丹房（8點/動）</strong>點赤煉砂 → 烏水仙/三陰蟲草膠，讓全體弟子獲得毒/麻與雙抗。<br/>3. 門派向心不足時去<strong>練功場團練/掃除</strong>或<strong>伙房掌廚</strong>。',
+            why: '第二年開始會有江陵圍城或唐門守衛戰等大型戰役，護心鏡 + 雙毒藥能讓師兄弟們在混戰中打穿敵陣。',
+            avoid: '別把所有時間都拿去刷單一項目，記得留行動點參加門派會議與建設外堡設施。'
+          },
+          money: {
+            title: '趁第二年二月下架前，行商補錢掃空第一年限時秘笈！',
+            how: '1. 檢查四師兄商店：<strong>第一年四月～第二年二月</strong>限時上架《龜息功》《八荒奪路逃》《羅漢拳譜》《江湖鬼蜮錄》《阿摩搪牆拳》以及醫書《備急千金要方》《傷寒雜病論》。<br/>2. 錢不夠立刻去大門行商，或外堡收租（名聲 ≥ 20 易觸發孝敬唐門 +500 兩）。',
+            why: '二月一過這批高性價比基礎秘笈就買不到了！醫書更攸關後續多個救人與解毒關鍵事件。',
+            avoid: '買書記得「分批滿 1,000 兩退出重進」省錢；別買當下完全用不到的冷門低階拳譜浪費錢。'
+          },
+          stats: {
+            title: '拉高醫術 Lv2、學問 ≥ 20～40，並開始鎖定你想攻略的「心上人」',
+            how: '1. 把四師兄買的《備急千金要方》《傷寒雜病論》練起來拿到<strong>醫術 Lv2</strong>。<br/>2. 透過講經堂/外堡福韞把學問墊高，開始練《孫子兵法》。<br/>3. 多跑外堡/鬧市/後山認識關鍵角色並決定心上人。',
+            why: '醫術等級在許多劇情檢定（救乞丐、救大師兄、治療傷患）有決定性分支；而心上人決定夢境與結緣線，早鎖定才不會變心值爆掉。',
+            avoid: '若心上人不是小師妹，千萬別在男弟子房用「色紙」回心相，否則每次都會「變心 +2」！'
+          }
+        },
+        y2: {
+          duel: {
+            title: '高心相鎖死「後山/留學練武（8點）」，把第二年強勢武學與技能點滿',
+            how: '1. <strong>留學崆峒/青城：</strong>善用當地專屬練功/秘笈機會（崆峒四門專屬武學、夏侯蘭拜師、季試獎勵），在無色市集偶遇四師兄別忘買限時書。<br/>2. <strong>留守唐門：</strong>高心相猛衝後山練武 + 補滿二階裝備與毒藥；記得處理「留學生糾紛」拿六大派好感與門人血量。',
+            why: '第二年是主角武力質變黃金期，第二年三月與十月四師兄會上架《龍吟功》《點蒼劍譜》《金鐘罩》《南宮心法》《江湖鬼蜮錄．續》，練滿一兩本即可應付中盤所有強敵。',
+            avoid: '在崆峒窩居休息或逛街時也要顧好心相，心相 &lt; 60 窩居很容易觸發「聚眾嘲笑」衝突！'
+          },
+          campaign: {
+            title: '衝高「內力」與「戰術 Lv5（孫子兵法）」＋補滿「金鐘罩」',
+            how: '1. 第二年十月務必從四師兄處入手<strong>《金鐘罩》（3,500兩）</strong>與<strong>《楊家練兵操》（900兩）</strong>。<br/>2. 透過內功秘笈（如南宮心法、龍吟功）拉高<strong>內力</strong>，縮短戰役翻滾與絕招冷卻。<br/>3. 若在唐門，把握練功場留學生友好事件（戰役門人血量 +2）。',
+            why: '江陵圍城與第三年大戰役敵人火力大升，內力高 + 金鐘罩開盾確保趙活絕不暴斃；戰術 Lv5 更是組建西武林盟的關鍵入場券。',
+            avoid: '還沒開門派規模 3 前，別把鍛造點鎖死在低效陷阱上。'
+          },
+          money: {
+            title: '為第二年十月「四師兄大補貨」存足 6,000～8,000 兩！',
+            how: '1. 留守唐門者趁高心相與高嘴力多跑<strong>大門行商</strong>（嘴力高易出滿載而歸 +2,000 兩或長途行商 +3,000 兩）。<br/>2. 賣掉無用戰利品（如龍湘碎銀 5,000 兩、茅台酒等）給四師兄順便賺好感。',
+            why: '第二年十月～第三年三月一口氣上架《金鐘罩》(3,500)、《南宮心法》(2,500)、《無影爪》(1,500)、《江湖鬼蜮錄．續》(900)、《楊家練兵操》(900)，手頭沒錢會超痛心。',
+            avoid: '賣給四師兄的道具只回收原價 4 成，事件道具（如猴兒酒、聽雲木劍、髮簪）先確認用途別誤賣！'
+          },
+          stats: {
+            title: '補足「儒學/佛學/道學」前置與「道德/修養」，為第三年路線分歧鋪路',
+            how: '• 想學《戰神語錄》：先把《論語》練滿拿<strong>儒學 Lv2</strong>。<br/>• 想走高道德善路線：多去<strong>藥鋪坐診</strong>（加道德、醫術、煉丹）、鬧市偶遇福韞給香油錢拿佛學秘笈。<br/>• 學問努力推向 50～80 以吃滿《孫子兵法》。',
+            why: '高道德 + 高修養（君子/好人以上）在大多數劇情事件中擁有更佳對話與好結局分支；而學問與三教等級則是高階秘笈的硬門檻。',
+            avoid: '練《孫子兵法》會扣性情、《戰神語錄》會扣處世，注意別不小心把原本要維持的性情區間推歪。'
+          }
+        },
+        y3: {
+          duel: {
+            title: '終極爆發成型！鎖定《流星劍譜》與三階武器/彼岸仙香，迎戰絕頂高手',
+            how: '1. 第三年四月四師兄上架<strong>《流星劍譜》（3,500兩）</strong>：練滿解鎖「颯踏流星劍」（決鬥第一回合攻擊×4倍！）。<br/>2. 門派規模 3 後，暗器流升級<strong>無形箭 / 雷火彈 + 彼岸仙香</strong>；捅人流視路線換<strong>瀝泉小劍 / 完竟劍</strong>，或繼續用滿級菁英小劍把點數全砸給後山練功。<br/>3. 決戰前務必把內傷/失魂落魄靠「正心堂冥想」清乾淨！',
+            why: '終盤決鬥（武林大會、瑞笙、各派掌門）敵人血量與境界極高，要嘛靠莽夫高傷+第一回合4倍爆發秒殺，要嘛靠懦夫無形箭+彼岸仙香把對方神經毒疊到 150 麻痺三倍傷帶走！',
+            avoid: '決戰前切忌硬吃敵方絕招或亂對撞絕招導致「虛脫」（2回合傷害-90%），看到敵方氣滿果斷用嘴攻干擾或備揍硬吃。'
+          },
+          campaign: {
+            title: '確認「戰術 ≥ Lv5」＋「護心鏡 Lv10」＋「各派好感/盟友」到位',
+            how: '1. 立刻檢查技能欄的<strong>戰術等級</strong>是否 ≥ 5（靠《孫子兵法》+5 或《楊家練兵操》等），決定能不能建立西武林盟。<br/>2. 確保護心鏡 Lv10、平射暗器 Lv10、彼岸仙香/三陰蟲草膠已裝備。<br/>3. 內力盡量堆高，最後幾旬維持高心相避免意外事件掉狀態。',
+            why: '唐門圍攻戰與西武林大戰是最終驗收：全體護心鏡 + 高戰術技能 + 盟友助陣能讓最慘烈的守城戰變成熱血反推！',
+            avoid: '大戰前千萬記得多存幾個獨立存檔（例如武林大會前、回唐門點行動前），方便切換不同結局分支。'
+          },
+          money: {
+            title: '把握第三年八月「四師兄遠遊感恩大回饋（全場半價！）」',
+            how: '1. 第三年八月上旬唐門會議選「故意提出一些難辦的要求」，若骰到 <strong>&lt;70 感恩酬賓大回饋</strong>，四師兄商店一律<strong>半價</strong>！<br/>2. 趁機掃空第三年上架的《流星劍譜》《五毒秘錄》《君子論劍》《歷戰血書》與高級茶酒。',
+            why: '第三年大秘笈原價動輒 2,500～3,500 兩，半價直接現省數千兩，把剩餘銀兩拿去買峨嵋雪芽或蘇合香酒（+1內力）衝最後一波屬性！',
+            avoid: '後期不需要再把行動點過度花在純賺錢上，銀兩夠買目標秘笈與鍛造費即可，把行動全換成武學點與劇情好感。'
+          },
+          stats: {
+            title: '收尾清狀態、鎖定最終心上人結緣條件與各派好感',
+            how: '1. 若身帶「經脈閉塞 / 失魂落魄」負面狀態，高心相（≥70）去<strong>正心堂冥想</strong>最快 4 次解除。<br/>2. 檢查心上人（小師妹、龍湘、夏侯蘭、葉雲裳、郁竹、虞小梅等）的最後結緣事件與好感門檻。<br/>3. 少數缺一點修養/內力時，直接喝蘇合香酒（+1內力）或峨嵋雪芽（+2修養）補齊。',
+            why: '第三年下半年起劇情會密集鎖死路線，這時 1 點關鍵好感或清掉一個負面狀態，價值遠超過多練 1 級普通武功。',
+            avoid: '進入關鍵劇情節點（如後山挑柴或大門外出觸發主線）前，先存檔再點！'
+          }
+        }
+      };
+
+      const item = adviceMap[stage][goal];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-sq soft-success c-success">😄 高心相黃金期（吃滿 +3 紅利）</span>
+          <span class="font-bold">${item.title}</span>
+        </div>
+        <div class="grid grid-2 text-xs">
+          <div class="inner-card stack-sm">
+            <div class="font-bold c-primary">✅ 具體怎麼做</div>
+            <p class="c-muted">${item.how}</p>
+          </div>
+          <div class="inner-card stack-sm">
+            <div class="font-bold c-success">💡 為什麼該這樣做</div>
+            <p class="c-muted">${item.why}</p>
+          </div>
+        </div>
+        <div class="result-box soft-warning text-xs" style="padding:10px 12px;">
+          <strong class="c-warning">⚠️ 別踩的坑：</strong>
+          <span class="c-muted">${item.avoid}</span>
+        </div>
+      `;
+    }
+
+    bindPillGroup('compass-stage', compassState.stage, v => { compassState.stage = v; saveState({ stage: v }); renderCompass(); });
+    bindPillGroup('compass-mood', compassState.mood, v => { compassState.mood = v; saveState({ mood: v }); renderCompass(); });
+    bindPillGroup('compass-goal', compassState.goal, v => { compassState.goal = v; saveState({ goal: v }); renderCompass(); });
+    renderCompass();
+
+    // ==================== TAB 2: DUEL ADVISOR ====================
+    const duelState = {
+      temper: saved.temper || 'mangfu',
+      situation: saved.situation || 'opening'
+    };
+
+    function renderDuelAdvice() {
+      const { temper, situation } = duelState;
+      const box = document.getElementById('duel-advice');
+
+      const rules = {
+        opening: {
+          mangfu: {
+            cmd: '🗡️ 捅人（首選）',
+            cls: 'soft-error c-error',
+            why: '莽夫捅人只耗 5 氣、每回合自然回 7 氣，開局直接捅人完全是「正氣量循環」；還能直接打斷敵方開局嘴攻，學了《流星劍譜》第一回合更是 4 倍傷害！',
+            next: '連續捅人壓血＋存氣，等氣滿境界二/三直接開絕招收頭。'
+          },
+          mid: {
+            cmd: '🎯 暗器 或 🗡️ 捅人（看武器/暗器強度）',
+            cls: 'soft-info c-info',
+            why: '中庸捅人與暗器都耗 7 氣。開局敵方氣低不會放絕招，暗器優先度高於捅人與嘴攻，先手打斷順便上第一層血毒/神經毒最穩；若刀劍遠強於暗器則直接捅人。',
+            next: '點敵方頭像旁資訊偷看對手性情：對莽夫見好就收，對懦夫持續施壓。'
+          },
+          nuofu: {
+            cmd: '🎯 暗器（先手疊毒）或 🗣️ 嘴攻（白嫖回氣）',
+            cls: 'soft-info c-info',
+            why: '懦夫暗器只耗 3 氣，先手打斷對方捅人/嘴攻並立刻開始疊毒！如果對方愛開局備揍，改按嘴攻不只自己 +3 氣，還偷對方 4–13 氣並機率激怒他。',
+            next: '交替「暗器疊毒 → 備揍回氣 / 嘴攻偷氣」，把神經毒推上 100/150。'
+          }
+        },
+        enemy_ult: {
+          mangfu: {
+            cmd: '🛡️ 備揍（穩健硬吃）或 🗣️ 嘴攻（拚干擾）',
+            cls: 'soft-warning c-warning',
+            why: '千萬別按捅人或暗器（絕招優先度高於兩者會白吃全傷！）。除非確定境界高於對手，否則<strong>別隨便絕招對撞</strong>（輸了虛脫 2 回合傷害 -90%）。嘴力高按嘴攻大減傷+降命中；嘴力低又穿護心鏡就按備揍硬扛！',
+            next: '敵方放完絕招氣見底，下回合立刻恢復捅人強攻。'
+          },
+          mid: {
+            cmd: '🗣️ 嘴攻（首選干擾）或 🛡️ 備揍',
+            cls: 'soft-success c-success',
+            why: '嘴攻是唯一優先度高於絕招的指令！成功不只吸掉對方氣量，還會<strong>大幅降低絕招命中率與傷害</strong>，而且中庸嘴攻 0 耗氣。',
+            next: '敵方放空絕招後反手暗器或絕招收割。'
+          },
+          nuofu: {
+            cmd: '🗣️ 嘴攻（絕對首選！）',
+            cls: 'soft-success c-success',
+            why: '簡直天剋！懦夫/謹慎按嘴攻自己反而<strong>+2/+3 回氣</strong>，還吸走敵方 4–13 氣打亂他放絕招的氣量門檻；就算硬放出來，嘴攻也會大幅削弱命中與傷害。',
+            next: '對方沒放出絕招或放空後，趁他氣低補暗器疊毒或開境界絕招。'
+          }
+        },
+        enemy_angry: {
+          mangfu: {
+            cmd: '💥 絕招（有氣必放！）或 🛡️ 備揍',
+            cls: 'soft-warning c-warning',
+            why: '敵方憤怒時<strong>只能捅人（或氣不夠直接閒置虛脫）</strong>！他絕不可能按嘴攻干擾你的絕招，這是放絕招 100% 必中零風險的最佳窗口！沒氣則備揍或硬捅拚輸出。',
+            next: '注意：憤怒中的敵人中暗器會觸發「迎難而上」，下回合暗器打斷不了他。'
+          },
+          mid: {
+            cmd: '💥 絕招（無干擾窗口）或 🎯 暗器（先手打斷捅人）',
+            cls: 'soft-info c-info',
+            why: '對手憤怒只會出「捅人」，正好被<strong>絕招</strong>和<strong>暗器</strong>雙雙壓制！有絕招直接灌臉，沒絕招就丟暗器打斷兼上毒。',
+            next: '若用暗器打中憤怒敵人，下回合他會有「迎難而上」，記得切備揍或絕招！'
+          },
+          nuofu: {
+            cmd: '🛡️ 備揍（穩賺氣）或 🎯 暗器（若未帶迎難而上）',
+            cls: 'soft-success c-success',
+            why: '敵人只會傻傻捅人：你按備揍只耗 2 氣卻能<strong>減傷＋挨打 +5 氣（淨賺 +3 氣＋自然回氣）</strong>！若敵人沒「迎難而上」且毒素快到 150 斬殺線，果斷丟暗器引爆。',
+            next: '如果敵人憤怒但氣不夠捅人，他會直接閒置+虛脫，直接白嫖暗器或絕招！'
+          }
+        },
+        enemy_yingshang: {
+          mangfu: {
+            cmd: '🗡️ 捅人對拚 或 💥 絕招壓制',
+            cls: 'soft-error c-error',
+            why: '莽夫/勇敢敵人中暗器後會獲得「迎難而上」1 回合——<strong>捅人不會被暗器阻止</strong>！這回合千萬別再丟暗器，直接用絕招壓過捅人或硬捅回去。',
+            next: '等「迎難而上」1 回合結束後，戰局恢復正常。'
+          },
+          mid: {
+            cmd: '🛡️ 備揍 或 💥 絕招',
+            cls: 'soft-warning c-warning',
+            why: '「迎難而上」讓敵人本回合免疫暗器打斷，他極高機率直接衝上來捅人！按備揍吃減傷順便回氣，或有氣直接用絕招反壓他捅人。',
+            next: '撐過這 1 回合後，下一回合就能重新用暗器打斷他。'
+          },
+          nuofu: {
+            cmd: '🛡️ 備揍（最穩）或 💥 絕招',
+            cls: 'soft-success c-success',
+            why: '很多暗器流新手會連按兩回合暗器，結果第二回合撞在莽夫「迎難而上」上白白挨一刀！正確節奏是：<strong>暗器 → 備揍（騙他捅人順便賺 +5 氣）→ 暗器</strong>，完美卡死莽夫！',
+            next: '下回合迎難而上消失，立刻補暗器疊神經毒/血毒。'
+          }
+        },
+        enemy_turtle: {
+          mangfu: {
+            cmd: '🗡️ 捅人（破嘴攻）或 💥 絕招',
+            cls: 'soft-error c-error',
+            why: '捅人優先度高於嘴攻（就算失敗也能打斷嘴攻），不怕他偷氣！對方狂按備揍，莽夫高傷武器配捅人照樣磨死他，存滿境界直接絕招破防。',
+            next: '若對方修養低（暴躁/瘋狂），偶爾也能捅到他膽怯。'
+          },
+          mid: {
+            cmd: '🗣️ 嘴攻（破備揍）或 🎯 暗器（破嘴攻）',
+            cls: 'soft-info c-info',
+            why: '對手龜甲備揍時按「嘴攻」不只偷他氣，還能把他罵到「憤怒」逼他放棄防守改出捅人；對手愛嘴攻則用暗器或捅人直接打斷。',
+            next: '逼出憤怒後，戰局就完全照你的節奏走了。'
+          },
+          nuofu: {
+            cmd: '🗣️ 嘴攻（把龜甲罵醒）＋ 🎯 暗器疊毒',
+            cls: 'soft-success c-success',
+            why: '血毒/神經毒無視防禦備揍！穿插嘴攻把對手罵到「憤怒」取消他的備揍回氣循環，同時持續用暗器把血毒堆到 150 直接炸掉他 50% 血量。',
+            next: '若已練成《戰神語錄》（孟子曰），敵人憤怒時嘴攻還能造成額外重創！'
+          }
+        },
+        my_ult: {
+          mangfu: {
+            cmd: '💥 絕招（確認敵方不會嘴攻就果斷放！）',
+            cls: 'soft-error c-error',
+            why: '絕招必壓制捅人與暗器，且當回合敵方挨打不會回氣！唯一要注意的是<strong>別撞上敵方嘴攻（大減傷）或同回合絕招對撞</strong>。最佳時機：敵方「憤怒」或剛中「神經毒 LV3（受傷×3倍！）」時放絕招秒殺！',
+            next: '莽夫境界三耗 72 氣較高，有時境界二（50氣）收頭更穩更靈活。'
+          },
+          mid: {
+            cmd: '💥 絕招（挑敵方憤怒 / 神經毒 / 低氣時放）',
+            cls: 'soft-warning c-warning',
+            why: '先看敵方剩餘氣量：敵方氣也快滿小心對撞虛脫；敵方氣低或憤怒就果斷交絕招收尾。',
+            next: '若敵方是高嘴力懦夫型，先用暗器把神經毒疊到 LV3（100%失誤＋受傷×3），下回合絕招必中秒殺！'
+          },
+          nuofu: {
+            cmd: '💥 絕招（配合神經毒 LV3 三倍傷核爆！）',
+            cls: 'soft-info c-info',
+            why: '懦夫流最強收頭連招：先用暗器把敵方<strong>神經毒累積到 150（LV3：100% 行動失敗且受傷 3 倍）</strong>，下一回合直接放絕招，敵人無法嘴攻也無法閃避，吃滿 3 倍絕招傷害蒸發！',
+            next: '如果敵方神經毒還沒滿且嘴力極高，寧可先丟暗器或嘴攻，別盲放絕招被對方嘴攻白白化解。'
+          }
+        }
+      };
+
+      const r = rules[situation][temper];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-sq ${r.cls}" style="font-size:0.9rem; padding:5px 10px;">${r.cmd}</span>
+          <span class="text-xs c-muted">本回合最佳選擇</span>
+        </div>
+        <div class="text-xs stack-sm">
+          <div><strong>為什麼按這招：</strong><span class="c-muted">${r.why}</span></div>
+          <div><strong class="c-primary">下回合接續節奏：</strong><span class="c-muted">${r.next}</span></div>
+        </div>
+      `;
+    }
+
+    bindPillGroup('duel-temper', duelState.temper, v => { duelState.temper = v; saveState({ temper: v }); renderDuelAdvice(); });
+    bindPillGroup('duel-situation', duelState.situation, v => { duelState.situation = v; saveState({ situation: v }); renderDuelAdvice(); });
+    renderDuelAdvice();
+
+    // ==================== TAB 4: MOOD LOOP SIMULATOR ====================
+    const SIM_ACTIONS = [
+      { id: 'forge', label: '⚒️ 打鐵 (-16)', delta: -16, bonus65: true, note: '鍛造點 5→8，扣修養' },
+      { id: 'train', label: '⛰️ 後山練武 (-20)', delta: -20, bonus65: true, note: '武學點 5→8（≥65必吃!）' },
+      { id: 'alchemy', label: '🧪 煉丹 (-16)', delta: -16, bonus65: true, note: '煉丹點 5→8' },
+      { id: 'trade', label: '💰 行商 (-15)', delta: -15, bonus65: true, note: '銀兩+1000~2000、貢獻+16' },
+      { id: 'wood', label: '🪓 後山挑柴 (-20)', delta: -20, bonus65: true, note: '心相≤30有摔死風險！' },
+      { id: 'lecture', label: '📜 講經堂 (-16)', delta: -16, bonus65: true, note: '學問/修養、降性情' },
+      { id: 'cook', label: '🍲 伙房掌廚 (-9)', delta: -9, bonus65: false, note: '低耗心相刷貢獻+13/向心' },
+      { id: 'cane', label: '🎋 休息+甘蔗 (+50)', delta: +50, bonus65: false, note: '50兩最通用回心相' },
+      { id: 'tea', label: '🍵 休息+喝茶 (+60)', delta: +60, bonus65: false, note: '心相+60、補修養+1~2' },
+      { id: 'paper', label: '🌸 休息+色紙 (+70)', delta: +70, bonus65: false, note: '限小師妹心上人(50兩)' },
+      { id: 'sleep', label: '🛏️ 單純睡覺 (+40)', delta: +40, bonus65: false, note: '免費回心相' }
+    ];
+
+    let simQueue = Array.isArray(saved.simQueue) ? saved.simQueue : ['forge', 'forge', 'train', 'cane'];
+    const initMoodSlider = document.getElementById('init-mood');
+    const initMoodVal = document.getElementById('init-mood-val');
+    const initMoodBadge = document.getElementById('init-mood-badge');
+    if (typeof saved.initMood === 'number') initMoodSlider.value = saved.initMood;
+
+    function moodStatus(m) {
+      if (m >= 65) return { text: '😄 笑臉（≥65 吃滿紅利）', cls: 'soft-success c-success' };
+      if (m >= 33) return { text: '😐 平靜（33–64 無紅利）', cls: 'soft-warning c-warning' };
+      return { text: '😰 憂鬱（≤32 高事故風險！）', cls: 'soft-error c-error' };
+    }
+
+    function renderSimButtons() {
+      const wrap = document.getElementById('sim-actions');
+      wrap.innerHTML = SIM_ACTIONS.map(a => `<button class="sim-btn" data-id="${a.id}">${a.label}</button>`).join('');
+      wrap.querySelectorAll('.sim-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (simQueue.length >= 6) return;
+          simQueue.push(btn.dataset.id);
+          saveState({ simQueue });
+          renderSim();
+        });
+      });
+    }
+
+    function renderSim() {
+      const startMood = parseInt(initMoodSlider.value, 10);
+      initMoodVal.textContent = startMood;
+      const st = moodStatus(startMood);
+      initMoodBadge.textContent = st.text;
+      initMoodBadge.className = 'badge ' + st.cls;
+
+      const timeline = document.getElementById('sim-timeline');
+      if (simQueue.length === 0) {
+        timeline.innerHTML = `<div class="subcard text-xs c-muted tc" style="border-style:dashed; padding:18px;">點擊上方行動按鈕，排入你的本旬行程來檢驗心相效率！</div>`;
+        return;
+      }
+
+      let cur = startMood, bonusCount = 0, missedCount = 0, dangerCount = 0;
+
+      const rows = simQueue.map((id, idx) => {
+        const a = SIM_ACTIONS.find(x => x.id === id);
+        if (!a) return '';
+        const before = cur;
+        const after = Math.max(0, Math.min(100, before + a.delta));
+        cur = after;
+
+        let verdict = '';
+        if (a.bonus65) {
+          if (before >= 65) {
+            bonusCount++;
+            verdict = `<span class="badge-sq soft-success c-success">✅ 吃到 +3 紅利（8點）</span>`;
+          } else if (before <= 32) {
+            dangerCount++;
+            verdict = `<span class="badge-sq soft-error c-error">🚨 低心相危險！恐出意外</span>`;
+          } else {
+            missedCount++;
+            verdict = `<span class="badge-sq soft-warning c-warning">⚠️ 沒吃到紅利（僅5點）</span>`;
+          }
+        } else {
+          verdict = `<span class="badge-sq soft-info c-info">${a.delta > 0 ? '💚 回復心相' : '穩健雜務'}</span>`;
+        }
+
+        return `
+          <div class="step-row">
+            <div class="flex items-center gap-2">
+              <span class="step-num font-mono">${idx + 1}</span>
+              <span class="font-bold">${a.label}</span>
+              <span class="text-xs c-muted">・${a.note}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="font-mono text-xs c-muted">心相 ${before} → <strong style="color:var(--fg);">${after}</strong></span>
+              ${verdict}
+              <button class="rm-btn" data-idx="${idx}" aria-label="移除步驟">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let summaryMsg = '';
+      if (dangerCount > 0) {
+        summaryMsg = `<div class="result-box soft-error text-xs c-error font-semi">🚨 警告：此排程有 ${dangerCount} 步在心相 ≤ 32 執行高消耗活動，極易觸發扣屬性或猝死事件，請提早穿插休息！</div>`;
+      } else if (missedCount > 0) {
+        summaryMsg = `<div class="result-box soft-warning text-xs c-warning font-semi">💡 優化建議：有 ${missedCount} 步高收益行動在心相 33–64 執行（少拿 ${missedCount * 3} 點）。試著把「休息」往前移一格，讓每步打鐵/練武都在 ≥ 65 出發！</div>`;
+      } else {
+        summaryMsg = `<div class="result-box soft-success text-xs c-success font-semi">✨ 完美循環！共吃到 ${bonusCount} 次心相 ≥ 65 紅利（多賺 ${bonusCount * 3} 點），結束心相 ${cur}，零事故風險！</div>`;
+      }
+
+      timeline.innerHTML = rows + summaryMsg;
+      timeline.querySelectorAll('.rm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simQueue.splice(parseInt(btn.dataset.idx, 10), 1);
+          saveState({ simQueue });
+          renderSim();
+        });
+      });
+    }
+
+    initMoodSlider.addEventListener('input', () => {
+      saveState({ initMood: parseInt(initMoodSlider.value, 10) });
+      renderSim();
+    });
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'forge_train') { initMoodSlider.value = 100; simQueue = ['forge', 'forge', 'train', 'cane']; }
+        else if (p === 'money_tea') { initMoodSlider.value = 100; simQueue = ['trade', 'forge', 'train', 'tea']; }
+        else { simQueue = []; }
+        saveState({ initMood: parseInt(initMoodSlider.value, 10), simQueue });
+        renderSim();
+      });
+    });
+    renderSimButtons();
+    renderSim();
+
+    // ==================== TAB 4: FACILITY GUIDE ====================
+    const FACILITIES = [
+      { name: '⚒️ 鍛冶場・打鐵', cat: 'power', cost: '心相 -16｜貢獻 +10', gain: '鍛造點 5（≥65變8）、刀劍+1', why: '<strong>開局 T0 神級設施！</strong>升級武器防具同時強化全唐門弟子。副作用是常扣「修養」，務必定期喝茶或正心堂補回來。' },
+      { name: '⛰️ 後山・練武', cat: 'power', cost: '心相 -20', gain: '武學點 5（≥65變8）', why: '<strong>中後期主力變強管道。</strong>強烈建議只在心相 ≥ 65 時進來，多拿 3 點武學點差非常多！還能觸發小師妹烤魚/陪練。' },
+      { name: '🧪 煉丹房・煉丹', cat: 'power', cost: '心相 -16｜貢獻 +10', gain: '煉丹點 5（≥65變8）、二師兄好感', why: '暗器毒殺流＆團戰必跑。還能做「乖乖水（+5修養+50心相）」或調陰陽靈丹，心相 ≥ 70 容易觸類旁通反加心相！' },
+      { name: '💰 大門・行商', cat: 'money', cost: '心相 -15｜貢獻 +16', gain: '銀兩 +1,000~3,000、門派資產、嘴力、名聲', why: '<strong>賺錢與刷貢獻最高效率！</strong>嘴力高後更容易大賺。注意：身上錢 ≥ 3,000 且低心相別來，容易賭博輸光(-2,500兩)。' },
+      { name: '🍲 伙房・掌廚', cat: 'money', cost: '心相 -9｜貢獻 +13', gain: '廚藝、向心、唐門眾人好感', why: '<strong>低心相消耗刷貢獻＋向心神地！</strong>心相只扣 9，廚藝高後易觸發師妹代班、貪吃龍湘、心血來潮（全員好感+1）。' },
+      { name: '🏰 外堡・管家', cat: 'money', cost: '心相 -12｜貢獻 +10', gain: '門派資產、名聲、住戶全體好感', why: '唐門經濟與人脈引擎。名聲 ≥ 20 易觸發孝敬唐門（+500兩＆+500資產）；還能觸發葉雲舟削劍/教劍（直接+5武學點！）與龍湘/福韞事件。' },
+      { name: '📜 講經堂・庶務', cat: 'stats', cost: '心相 -16｜貢獻 +12', gain: '學問 +1~2、修養 +1、三師兄好感、性情 -1', why: '早期快速堆學問（解鎖《孫子兵法》與醫書）與降性情走懦夫流的好去處，三師兄在唐門時收益最穩。' },
+      { name: '🧘 正心堂・冥想', cat: 'stats', cost: '心相 -8~-10', gain: '內力 +1~2、修養 +1~2、道德、解除內傷', why: '<strong>治癒「經脈閉塞/失魂落魄」唯一解！</strong>高心相（≥70）打坐每次療傷 +3（滿 10 痊癒），同時拉高內力與修養。' },
+      { name: '🪓 後山・挑柴', cat: 'stats', cost: '心相 -20｜貢獻 +13', gain: '輕功、體力、性情 +1', why: '想往「莽夫」堆性情或補輕功/體力時去。<strong>警告：心相 ≤ 30 且輕功 &lt; 50 容易「踏崩岩壁」直接摔死進生死簿 08！</strong>' },
+      { name: '🩺 藥鋪・坐診', cat: 'stats', cost: '心相 -2~-12｜貢獻 +10', gain: '道德 +1~2、煉丹 +5、銀兩、二師兄好感', why: '<strong>拉高道德成「好人/俠客」最穩設施！</strong>心相消耗極低，還能拿煉丹點與醫治各路人馬刷好感。' },
+      { name: '🍵 茶肆・茶博士', cat: 'stats', cost: '心相 -12 或 +18｜貢獻 +10', gain: '學問 +1、修養 +1~4、處世', why: '心相 ≥ 60 時極易觸發「請你吃瓜 / 午後小雨」，不但不扣心相反而<strong>心相 +18、修養大漲</strong>！' },
+      { name: '🥋 練功場・團練/掃除', cat: 'power', cost: '心相 -10~-16', gain: '體力、內力、向心、武學、師兄好感', why: '掃除（+12貢獻）穩補體力向心；團練可刷師兄好感與小梅切磋，第二年留學生友好後還能幫全體門人永久加血！' }
+    ];
+
+    function renderFacilities(filter = 'all') {
+      const grid = document.getElementById('facility-grid');
+      const list = filter === 'all' ? FACILITIES : FACILITIES.filter(f => f.cat === filter);
+      grid.innerHTML = list.map(f => `
+        <div class="subcard stack-sm">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="font-bold text-sm">${f.name}</span>
+            <span class="font-mono text-xs inner-card c-muted" style="padding:2px 7px;">${f.cost}</span>
+          </div>
+          <div class="c-primary font-semi">收益：${f.gain}</div>
+          <p class="c-muted">${f.why}</p>
+        </div>
+      `).join('');
+    }
+    bindPillGroup('facility-filters', 'all', v => renderFacilities(v));
+    renderFacilities('all');
+
+    // ==================== TAB 5: SHOP TABLE ====================
+    const SHOP_BOOKS = [
+      { name: '《孫子兵法》', period: 'always', periodText: '每月常駐', price: '2,000', tier: 'S 必買', tierCls: 'soft-error c-error', desc: '學問+18、性情-6、<strong>戰術 Lv5</strong>。建立西武林盟的硬門檻，強化全體戰役戰術！需學問門檻（Lv0需20、高階需80）。' },
+      { name: '《戰神語錄》', period: 'always', periodText: '每月常駐', price: '1,500', tier: 'S 嘴砲神書', tierCls: 'soft-error c-error', desc: '嘴力+20、儒學Lv2、<strong>技能「孟子曰」</strong>（敵憤怒時嘴攻變超強戰神語錄）。需先練滿《論語》儒學 Lv2！（小梅線慎練）' },
+      { name: '《龜息功》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'S 限時必搶', tierCls: 'soft-error c-error', desc: '內力+5、防禦+10、四項性情修養往中庸收斂。前期最便宜實用的保命內功，過期就買不到！' },
+      { name: '《江湖鬼蜮錄》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'A 暗器推薦', tierCls: 'soft-info c-info', desc: '暗器流前期必搶（也可透過行商「包袱被割」第2次免費拿）。性情偏降，極搭懦夫暗器流。' },
+      { name: '《八荒奪路逃》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'A 限時推薦', tierCls: 'soft-info c-info', desc: '輕功保命神書，早期便宜好練，輕功高可大幅降低被暗算與挑柴/偷窺摔死風險。' },
+      { name: '《備急千金要方》&amp;《傷寒雜病論》', period: 'y1', periodText: '1年4月～4年3月', price: '各 1,200', tier: 'S 劇情必買', tierCls: 'soft-error c-error', desc: '加學問＋<strong>醫術 Lv1（合稱醫術 Lv2）</strong>＋戰術「徐如林」。大量劇情救人檢定（救乞丐、救大師兄等）都吃醫術等級！' },
+      { name: '《點蒼劍譜》', period: 'y2', periodText: '2年1月～7月', price: '3,000', tier: 'A 刀劍推薦', tierCls: 'soft-info c-info', desc: '刀劍捅人流中盤主力劍法，限時半年，走刀劍流記得留錢入手。' },
+      { name: '《龍吟功》', period: 'y2', periodText: '2年3月～7月', price: '1,500', tier: 'A 內功/道學', tierCls: 'soft-info c-info', desc: '優質內功並提供「道學」技能前置，撐高戰役內力回氣速度。' },
+      { name: '《金鐘罩》', period: 'y2', periodText: '2年10月～3年3月', price: '3,500', tier: 'S 團戰神技', tierCls: 'soft-error c-error', desc: '高防禦＋佛學＋<strong>戰役「不壞金身（金剛罩）」</strong>！團戰防暴斃神技（也可高道德刷福韞免費拿）。' },
+      { name: '《南宮心法》', period: 'y2', periodText: '2年10月～3年3月', price: '2,500', tier: 'A 頂級內功', tierCls: 'soft-info c-info', desc: '中後期極強內功，大幅拉高內力與戰鬥續航。' },
+      { name: '《江湖鬼蜮錄．續》', period: 'y2', periodText: '2年10月～3年3月', price: '900', tier: 'A 暗器核心', tierCls: 'soft-info c-info', desc: '給暗器技能「核棗釘 Lv1」並降性情，暗器毒殺流第二年必收。' },
+      { name: '《楊家練兵操》', period: 'y2', periodText: '2年10月～3年3月', price: '900', tier: 'A 補戰術', tierCls: 'soft-info c-info', desc: '便宜實惠的戰術類秘笈，若學問不夠吃滿《孫子兵法》，用這本來補齊戰術 Lv5 門檻！' },
+      { name: '《流星劍譜》', period: 'y3', periodText: '3年4月～4年3月', price: '3,500', tier: 'S 終盤核彈', tierCls: 'soft-error c-error', desc: '練滿解鎖<strong>「颯踏流星劍」：決鬥第 1 回合攻擊力增加 3 倍（＝造成 4 倍傷害！）</strong>，莽夫捅人流終極核爆！' },
+      { name: '《五毒秘錄》', period: 'y3', periodText: '3年4月～4年3月', price: '3,000', tier: 'S 毒殺終極', tierCls: 'soft-error c-error', desc: '暗器毒殺流第三年核心大書，大幅強化用毒與抗毒能力。' },
+      { name: '《君子論劍》&amp;《歷戰血書》', period: 'y3', periodText: '3年4月～4年3月', price: '各 2,500', tier: 'A 終盤補強', tierCls: 'soft-info c-info', desc: '《君子論劍》給儒學與「君子風」；《歷戰血書》強化決戰輸出，趁第三年八月四師兄半價回饋一併掃貨！' }
+    ];
+
+    function renderShop(period = 'all') {
+      const tbody = document.getElementById('shop-tbody');
+      const list = period === 'all' ? SHOP_BOOKS : SHOP_BOOKS.filter(b => b.period === period);
+      tbody.innerHTML = list.map(b => `
+        <tr>
+          <td class="font-bold nowrap">${b.name}</td>
+          <td class="tc nowrap c-muted">${b.periodText}</td>
+          <td class="tc font-mono nowrap">${b.price} 兩</td>
+          <td class="tc nowrap"><span class="badge-sq ${b.tierCls}">${b.tier}</span></td>
+          <td class="c-muted">${b.desc}</td>
+        </tr>
+      `).join('');
+    }
+    bindPillGroup('shop-filters', 'all', v => renderShop(v));
+    renderShop('all');
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "《活俠傳》實戰遊玩秘笈",
+  "short_name": "活俠傳秘笈",
+  "description": "《活俠傳》戰鬥與日常養成互動決策手冊：當下決策羅盤、決鬥對策室、戰役團戰指南、心相循環試算器、鍛造與四師兄商店。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161412",
+  "theme_color": "#a82a2a",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
