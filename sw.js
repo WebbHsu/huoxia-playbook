@@ -1,4 +1,4 @@
-const CACHE_NAME = 'huoxia-playbook-v1';
+const CACHE_NAME = 'huoxia-playbook-v2';
 const ASSETS = [
   './',
   './index.html',

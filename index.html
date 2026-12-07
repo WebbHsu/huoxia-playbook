@@ -61,14 +61,14 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+      padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
     }
 
     @media (min-width: 640px) {
       .container {
-        padding: calc(20px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+        padding: calc(20px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
       }
     }
 
@@ -127,11 +127,11 @@
     h2 { font-size: 1.12rem; font-weight: 750; margin: 0; }
     h3 { font-size: 1rem; font-weight: 700; margin: 0; }
     p { margin: 0; }
-    ul { margin: 0; padding-left: 18px; }
+    ul, ol { margin: 0; padding-left: 19px; }
     li + li { margin-top: 5px; }
 
     .text-sm { font-size: 0.9rem; }
-    .text-xs { font-size: 0.82rem; }
+    .text-xs { font-size: 0.83rem; }
     .font-bold { font-weight: 700; }
     .font-semi { font-weight: 600; }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
@@ -183,7 +183,6 @@
       white-space: nowrap;
     }
 
-    /* Sticky Top Nav for effortless iPad tab switching */
     .header-card {
       position: sticky;
       top: 0;
@@ -212,12 +211,12 @@
     .tab-btn {
       flex: 0 0 auto;
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--content);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 650;
       transition: all 0.15s ease;
     }
@@ -281,7 +280,7 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 580px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     th, td {
       padding: 10px 11px;
@@ -300,9 +299,22 @@
     .nowrap { white-space: nowrap; }
 
     .range-slider {
-      width: 160px;
+      width: 150px;
       height: 28px;
       accent-color: var(--primary);
+    }
+
+    .num-input {
+      width: 84px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
     .result-box {
@@ -360,12 +372,20 @@
       color: var(--muted);
       font-weight: 700;
     }
+    .formula-bar {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+    }
   </style>
 </head>
 <body>
   <div class="container stack-lg">
 
-    <!-- iPad Add-to-Home-Screen Tip (auto-hides if installed as standalone PWA or dismissed) -->
+    <!-- iPad Add-to-Home-Screen Tip -->
     <div id="ipad-tip" class="ipad-tip soft-info">
       <div>
         <strong class="c-info">📱 iPad 免傳檔小技巧：</strong>
@@ -379,18 +399,19 @@
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="stack-sm">
           <div class="flex flex-wrap items-center gap-1">
-            <span class="badge soft-primary c-primary">唐門實戰手冊</span>
-            <span class="text-xs c-muted">戰鬥 × 日常養成 × 決策邏輯</span>
+            <span class="badge soft-primary c-primary">唐門實戰手冊 v2</span>
+            <span class="text-xs c-muted">深度戰鬥機制 × 日常養成 × 決策邏輯</span>
           </div>
           <h1>《活俠傳》遊玩秘笈</h1>
-          <p class="text-xs c-muted">核心口訣：<strong style="color: var(--fg);">心相保 65・開局先打鐵・性情定流派</strong></p>
+          <p class="text-xs c-muted">核心口訣：<strong style="color: var(--fg);">心相保 65・開局先打鐵・性情定流派・看破配控氣</strong></p>
         </div>
         <button id="theme-toggle" class="icon-btn" aria-label="切換深淺色主題">🌙 深色模式</button>
       </div>
 
       <nav class="tab-strip" role="tablist" aria-label="秘笈分頁">
         <button class="tab-btn" role="tab" aria-selected="true" data-tab="compass">🧭 當下決策羅盤</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="duel">⚔️ 決鬥對策室</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="duel">⚔️ 決鬥實戰對策</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mechanics">📐 決鬥進階機制</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="campaign">🛡️ 戰役團戰指南</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="daily">📅 日常與心相循環</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="forge">⚒️ 鍛造與商店必買</button>
@@ -447,40 +468,40 @@
             <p class="text-xs c-muted">後山練武、鍛冶場打鐵、煉丹房煉丹在心相 ≥ 65（笑臉）時，點數從 <strong>5 點暴增為 8 點（+60%）</strong>！反之 ≤ 32 容易大失敗甚至進生死簿。</p>
           </div>
           <div class="subcard stack-sm">
-            <div class="font-bold c-primary">鐵律 2：前期「打鐵」性價比大於練功</div>
-            <p class="text-xs c-muted">裝備數值立刻生效，且<strong>全唐門弟子都會共享你的鍛造裝備與煉丹毒藥</strong>！把唐門菁英小劍與護心鏡升滿，決鬥和團戰直接脫胎換骨。</p>
+            <div class="font-bold c-primary">鐵律 2：前期「打鐵」性價比大於練功 3–5 倍</div>
+            <p class="text-xs c-muted">就算六維全滿，武器仍佔 33%～40% 傷害構成（1 顆骰子 = 6 面骰期望 +3.5 傷！），而且<strong>全唐門弟子共享你的鍛造裝備與毒藥</strong>。</p>
           </div>
           <div class="subcard stack-sm">
             <div class="font-bold c-warning">鐵律 3：決鬥回氣看「性情」，戰役看「內力」</div>
-            <p class="text-xs c-muted">新手常誤以為內力高決鬥就能狂放大絕，其實<strong>決鬥回氣只看性情</strong>（莽夫+7、懦夫+3）；內力只決定<strong>戰役翻滾與絕招 CD</strong>。</p>
+            <p class="text-xs c-muted"><strong>決鬥每回合回氣只看性情</strong>（莽夫+7、懦夫+3），不吃內力！內力在決鬥加攻擊/絕招，在戰役才決定翻滾與絕招 CD。</p>
           </div>
           <div class="subcard stack-sm">
             <div class="font-bold c-error">鐵律 4：打鐵會扣「修養」，務必定期回補</div>
-            <p class="text-xs c-muted">狂打鐵會讓修養一路掉到「暴躁/瘋狂」，決鬥容易被嘴攻激怒（強制捅人），對話選項也會變暴躁。靠<strong>喝茶、正心堂、乖乖水</strong>拉回修養。</p>
+            <p class="text-xs c-muted">狂打鐵會讓修養一路掉到「暴躁/瘋狂」，決鬥容易被嘴攻激怒（強制捅人且 50% Miss），對話也會變暴躁。靠<strong>喝茶、正心堂、乖乖水</strong>拉回修養。</p>
           </div>
           <div class="subcard stack-sm">
             <div class="font-bold c-info">鐵律 5：四師兄「分批買滿 1000 兩」最省錢</div>
             <p class="text-xs c-muted">每離開商店時累計交易滿 1000 兩，四師兄好感 +1，而每 1 點好感全商品永久便宜 0.5%。買大筆秘笈前分批退出再進，越買越便宜。</p>
           </div>
           <div class="subcard stack-sm">
-            <div class="font-bold c-success">鐵律 6：好感與關鍵事件永遠高於無腦刷數值</div>
-            <p class="text-xs c-muted">戰力只要「穩贏劇情戰」就夠，別為多 5 點屬性錯過心上人或限時事件；打不過時<strong>先存檔，投降有時也是專屬劇情分支</strong>。</p>
+            <div class="font-bold c-success">鐵律 6：輕功雙重生效，無論哪個流派別太低</div>
+            <p class="text-xs c-muted">輕功會先降敵方暗器命中、再算自身迴避（與 Boss 輕功差 &gt; 50 體感極明顯），同時加絕招傷害與戰役跑速，對打瑞笙等高輕功強敵至關重要！</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 決鬥對策室 ==================== -->
+    <!-- ==================== TAB 2: 決鬥實戰對策 ==================== -->
     <section id="tab-duel" class="tab-panel hidden stack-lg">
       <div class="card stack-md">
         <div>
           <h2>決鬥出招決策器（這回合該按哪個鍵？）</h2>
-          <p class="text-xs c-muted" style="margin-top:4px;">點選「我方性情」與「當下戰況」，直接給你最優指令與底層判定理由。</p>
+          <p class="text-xs c-muted" style="margin-top:4px;">點選「我方性情」與「當下戰況（含第六感看破！）」，立刻給你最優指令、理由與防翻車提醒。</p>
         </div>
 
         <div class="grid grid-2">
           <div class="stack-sm">
-            <div class="text-xs font-bold c-muted">我方性情（決定流派與耗氣）</div>
+            <div class="text-xs font-bold c-muted">我方性情（決定流派、耗氣與回氣）</div>
             <div class="flex flex-wrap gap-1" id="duel-temper">
               <button class="pill-btn" data-active="true" data-val="mangfu">🔥 莽夫 / 勇敢（捅人絕招流）</button>
               <button class="pill-btn" data-active="false" data-val="mid">⚖️ 中庸（均衡隨機應變）</button>
@@ -489,9 +510,11 @@
           </div>
 
           <div class="stack-sm">
-            <div class="text-xs font-bold c-muted">敵方當前狀態 / 傾向</div>
+            <div class="text-xs font-bold c-muted">敵方當前狀態 / 第六感看破</div>
             <div class="flex flex-wrap gap-1" id="duel-situation">
               <button class="pill-btn" data-active="true" data-val="opening">🎯 開局 / 敵方氣少</button>
+              <button class="pill-btn" data-active="false" data-val="sense_attack">👁️ 第六感「敵人蠢蠢欲動」</button>
+              <button class="pill-btn" data-active="false" data-val="sense_defend">👁️ 第六感「敵人有所防備」</button>
               <button class="pill-btn" data-active="false" data-val="enemy_ult">⚡ 敵方氣快滿 / 準備放絕招</button>
               <button class="pill-btn" data-active="false" data-val="enemy_angry">😡 敵方處於「憤怒」狀態</button>
               <button class="pill-btn" data-active="false" data-val="enemy_yingshang">😤 敵方剛中暗器（莽夫/勇敢）</button>
@@ -504,25 +527,47 @@
         <div id="duel-advice" class="result-box soft-primary stack-sm"></div>
       </div>
 
+      <!-- Sixth Sense Quick Card -->
       <div class="card stack-md">
-        <h3>五指令出招優先度與相剋機制</h3>
+        <h3>👁️ 第六感「看破」必勝用法（高學問／戰術機率觸發）</h3>
+        <div class="grid grid-2 text-xs">
+          <div class="result-box soft-error stack-sm">
+            <div class="font-bold text-sm c-error">「敵人好像蠢蠢欲動」＝ 下回合必出：捅人 / 暗器 / 絕招</div>
+            <ul class="c-muted">
+              <li><strong>先瞄一眼敵方氣量！</strong>氣達境界門檻 → 極高機率放<strong>絕招</strong>，果斷按<strong>嘴攻</strong>（降傷降命中＋把對方吸出境界！）或<strong>備揍</strong>。</li>
+              <li><strong>敵方氣不夠放絕招</strong> → 只會出捅人或暗器：你有氣就直接按<strong>絕招</strong>必打斷他；沒氣就按<strong>備揍</strong>穩拿「備揍回氣」＋減傷，或按<strong>暗器</strong>先手拼打斷捅人。</li>
+            </ul>
+          </div>
+          <div class="result-box soft-success stack-sm">
+            <div class="font-bold text-sm c-success">「敵人好像有所防備」＝ 下回合必出：嘴攻 / 備揍</div>
+            <ul class="c-muted">
+              <li><strong>必勝公式 1（高嘴力）：</strong>只要我方嘴力 <strong>≥ 對方嘴力</strong>（同值判定主角贏！），下回合按<strong>嘴攻 100% 穩贏</strong>（贏嘴攻又能白嫖備揍吸氣+激怒！）。</li>
+              <li><strong>必勝公式 2（高輸出）：</strong>按<strong>捅人</strong>（就算被閃避也必定打斷嘴攻！）或<strong>暗器</strong>（打斷嘴攻＋對備揍依然能疊毒！）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Commands Hidden Details -->
+      <div class="card stack-md">
+        <h3>五指令優先度與「新手最常搞錯的細節」</h3>
         <div class="grid grid-5 text-xs">
           <div class="subcard stack-sm">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-sm">🗡️ 捅人</span>
-              <span class="badge-sq soft-error c-error">剋 嘴攻</span>
+              <span class="badge-sq soft-error c-error">必斷 嘴攻</span>
             </div>
-            <p class="c-muted"><strong>優先度高於嘴攻</strong>（就算捅人失敗也會打斷嘴攻！）。命中後依對手性情機率造成「膽怯」。</p>
-            <div class="c-warning font-semi">怕：暗器打斷、絕招壓制</div>
+            <p class="c-muted"><strong>就算捅人被迴避／招架，依然必定打斷敵方嘴攻！</strong>因此對方憤怒又有氣時千萬別嘴攻。</p>
+            <div class="c-warning font-semi">注意：捅完依自身性情判定是否自帶「膽怯」（懦夫極易膽怯！）</div>
           </div>
 
           <div class="subcard stack-sm">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-sm">🎯 暗器</span>
-              <span class="badge-sq soft-info c-info">剋 嘴攻/捅人</span>
+              <span class="badge-sq soft-info c-info">先手斷 嘴/捅</span>
             </div>
-            <p class="c-muted"><strong>先手打斷嘴攻與捅人</strong>並疊加血毒/神經毒。但若暗器失敗，對方招式會照常打出。</p>
-            <div class="c-warning font-semi">注意：莽夫/勇敢中暗器下回合獲「迎難而上」（免打斷）；中庸～懦夫獲「提防暗器」</div>
+            <p class="c-muted">命中即打斷嘴攻/捅人並疊毒（<strong>打在備揍上扣血也算命中且疊毒</strong>）；但若<strong>未命中</strong>，對方嘴攻/捅人會照常執行。</p>
+            <div class="c-warning font-semi">細節：敵方觸發「提防暗器」雖 0 傷害，但行動依然會被打斷！</div>
           </div>
 
           <div class="subcard stack-sm">
@@ -530,34 +575,35 @@
               <span class="font-bold text-sm">🗣️ 嘴攻</span>
               <span class="badge-sq soft-success c-success">剋 備揍/絕招</span>
             </div>
-            <p class="c-muted">成功<strong>吸對方 4–13 氣</strong>（0氣也能吸！），大幅降低敵方絕招命中與傷害，並依對方修養機率觸發「憤怒」。</p>
-            <div class="c-warning font-semi">怕：捅人、暗器先手打斷；互嘴比嘴力高低</div>
+            <p class="c-muted">吸對方 <strong>4–13 氣</strong>（<strong>對方 0 氣不變負，自己照樣回氣！</strong>）。互嘴比嘴力，<strong>同數值主角贏</strong>。對絕招先結算，常比備揍更有效！</p>
+            <div class="c-warning font-semi">細節：能先把敵人吸出境界一，直接取消對方絕招的境界增傷！</div>
           </div>
 
           <div class="subcard stack-sm">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-sm">🛡️ 備揍</span>
-              <span class="badge-sq soft-primary c-primary">防禦回氣</span>
+              <span class="badge-sq soft-primary c-primary">第二優先回氣</span>
             </div>
-            <p class="c-muted">減少傷害（吃護心鏡減免）、仍有機率迴避，且<strong>挨打觸發「備揍回氣」</strong>（懦夫/謹慎 +5 氣）。</p>
-            <div class="c-warning font-semi">怕：嘴攻白嫖吸氣 + 激怒</div>
+            <p class="c-muted">提供備揍減傷＋額外<strong>捅人招架率（拳掌/防禦）</strong>＋額外<strong>暗器迴避率（輕功）</strong>，且具受攻擊回氣第二高優先權。</p>
+            <div class="c-warning font-semi">怕：嘴攻白嫖吸氣＋觸發憤怒</div>
           </div>
 
           <div class="subcard stack-sm">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-sm">💥 絕招</span>
-              <span class="badge-sq soft-warning c-warning">剋 捅人/暗器</span>
+              <span class="badge-sq soft-warning c-warning">必斷 捅/暗</span>
             </div>
-            <p class="c-muted">除對上嘴攻外必成功！分<strong>境界一/二/三</strong>。<strong>任一方放絕招時，雙方本回合不會因挨打回氣。</strong></p>
-            <div class="c-warning font-semi">注意：雙方同放絕招對撞，輸方「虛脫」2回合傷害 -90%！</div>
+            <p class="c-muted">除被嘴攻干擾外必成功，無視打斷地壓制捅人＆暗器。<strong>任一方放絕招時，雙方本回合皆無「受攻擊回氣」。</strong></p>
+            <div class="c-warning font-semi">細節：雙方同放絕招會對撞，高境界打低境界其實超虧氣（詳見進階頁）！</div>
           </div>
         </div>
       </div>
 
+      <!-- Temperament Ki Table + Notable NPCs -->
       <div class="card stack-md">
         <div>
-          <h3>性情 × 氣量完整對照表（為什麼「性情」決定流派）</h3>
-          <p class="text-xs c-muted" style="margin-top:4px;">決鬥回氣完全看性情而非內力！點擊戰鬥介面人物頭像旁資訊可偷看敵方性情與修養。</p>
+          <h3>性情 × 氣量完整數據表＆代表對手速查</h3>
+          <p class="text-xs c-muted" style="margin-top:4px;">開戰先點敵方頭像旁資訊看性情與修養！<strong>性情不合，秘笈再齊全也沒用</strong>（例如懦夫硬學點蒼狂捅，每下 -8 氣＋自帶膽怯直接崩盤）。</p>
         </div>
 
         <div class="table-wrap">
@@ -573,6 +619,14 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td class="font-semi">代表角色（知己知彼）</td>
+                <td class="tc c-muted">石公遠、萬里鵬程</td>
+                <td class="tc c-muted">唐布衣、譚霸刀</td>
+                <td class="tc c-muted">唐惟元、虞小梅</td>
+                <td class="tc c-muted">唐錚、唐陞、唐默鈴</td>
+                <td class="tc c-muted">極端嘴砲/毒殺流</td>
+              </tr>
               <tr>
                 <td class="font-semi">每回合自然回氣</td>
                 <td class="tc font-bold c-success">+7</td>
@@ -606,7 +660,7 @@
                 <td class="tc font-bold c-success">+3（反回氣!）</td>
               </tr>
               <tr>
-                <td class="font-semi">🛡️ 備揍耗氣 / 挨打回氣</td>
+                <td class="font-semi">🛡️ 備揍耗氣 / 備揍回氣</td>
                 <td class="tc c-muted">-6 / +1</td>
                 <td class="tc">-4 / +2</td>
                 <td class="tc">-3 / +3</td>
@@ -615,7 +669,7 @@
               </tr>
               <tr>
                 <td class="font-semi">被捅回氣 / 被暗器回氣</td>
-                <td class="tc"><span class="font-bold c-success">+4</span> / <span class="c-error">-3</span></td>
+                <td class="tc"><span class="font-bold c-success">+4</span> / <span class="font-bold c-error">-3</span></td>
                 <td class="tc">+3 / +2</td>
                 <td class="tc">+2 / 0</td>
                 <td class="tc">+1 / +1</td>
@@ -629,33 +683,231 @@
                 <td class="tc font-mono">-38 / -50 / -58</td>
                 <td class="tc font-mono">-40 / -52 / -60</td>
               </tr>
+              <tr>
+                <td class="font-semi">專屬被動特性</td>
+                <td class="tc text-xs c-muted">中暗器獲<strong>迎難而上</strong><br/>憤怒缺氣<strong>不虛脫</strong><br/>捅人不膽怯</td>
+                <td class="tc text-xs c-muted">中暗器獲<strong>迎難而上</strong><br/>憤怒缺氣<strong>不虛脫</strong></td>
+                <td class="tc text-xs c-muted">中暗器獲<strong>提防暗器 LV1</strong>（60%）</td>
+                <td class="tc text-xs c-muted">中暗器獲<strong>提防暗器 LV2</strong>（70%）</td>
+                <td class="tc text-xs c-muted">中暗器獲<strong>提防暗器 LV3</strong>（80%）<br/>捅人高機率膽怯</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
+        <div class="result-box soft-warning text-xs stack-sm">
+          <div class="font-bold c-warning">💡 實戰案例：為什麼打石公遠（莽夫）不能傻傻跟他互捅？</div>
+          <p class="c-muted">石幫主身為莽夫，每回合自然回 <strong>+7 氣</strong>、被你捅一下還額外回 <strong>+4 氣</strong>，境界一絕招門檻只要 <strong>30 氣</strong>！如果你不是高傷莽夫跟他對捅，等於每回合免費幫他充 11 氣，兩三回合就被他大絕轟爛。反過來用<strong>暗器砸他</strong>不只扣他 <strong>-3 氣</strong>還打斷動作，下一回合他有「迎難而上」就改<strong>備揍</strong>賺回氣，完全把莽夫玩弄於股掌！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 決鬥進階機制（NEW!） ==================== -->
+    <section id="tab-mechanics" class="tab-panel hidden stack-lg">
+
+      <!-- 1. 受攻擊回氣 4 層優先度 + 絕招對撞 + 境界動態變化 -->
+      <div class="card stack-md">
+        <div>
+          <h2>一、受攻擊回氣優先度、絕招對撞與「境界」隱藏機制</h2>
+          <p class="text-xs c-muted" style="margin-top:4px;">這三條是高難度決鬥能不能越級反殺的勝負分水嶺。</p>
+        </div>
+
         <div class="grid grid-3 text-xs">
-          <div class="result-box soft-error stack-sm">
-            <div class="font-bold c-error">🔥 莽夫「捅人絕招流」</div>
-            <p class="c-muted"><strong>為何強：</strong>捅人只花 5 氣、每回合回 7 氣，越打氣越多，挨捅還 +4 氣！中暗器觸發「迎難而上」不怕下回合打斷且不膽怯。</p>
-            <p><strong>核心配置：</strong>唐門菁英小劍（後期瀝泉/完竟劍）+ 高刀劍/拳掌武學 + 流星劍譜。</p>
+          <!-- Priority of Ki on hit -->
+          <div class="subcard stack-sm">
+            <div class="font-bold text-sm c-primary">🔋 受攻擊回氣 4 層優先度</div>
+            <p class="c-muted"><strong>關鍵：無論攻擊命中或成功迴避，受攻擊回氣量完全一樣！</strong></p>
+            <ol class="c-muted">
+              <li><strong>第一優先【絕招】：</strong>只要任一方按絕招，當回合雙方都<strong>不會</strong>有受攻擊回氣。</li>
+              <li><strong>第二優先【備揍】：</strong>只要按備揍且被捅或被丟暗器，一律結算<strong>備揍回氣</strong>（覆蓋被捅/被暗器）。</li>
+              <li><strong>第三優先（並列）【對手捅人】：</strong>回復被捅回氣（莽夫 +4、懦夫 0）。</li>
+              <li><strong>第三優先（並列）【對手暗器】：</strong>回復被暗器回氣（<strong>莽夫反扣 -3 氣！</strong>）。</li>
+            </ol>
           </div>
-          <div class="result-box soft-info stack-sm">
-            <div class="font-bold c-info">🧪 懦夫／謹慎「暗器毒殺嘴攻流」</div>
-            <p class="c-muted"><strong>為何強：</strong>暗器只花 3–5 氣，嘴攻<strong>白賺 +2/+3 氣外加偷敵方 4–13 氣</strong>！備揍挨打淨賺氣，能越級磨死數值遠高於你的大 Boss！</p>
-            <p><strong>核心配置：</strong>飛梭/無形箭 + 三陰蟲草膠/彼岸仙香 + 論語/戰神語錄 + 護心鏡。</p>
-          </div>
-          <div class="result-box soft-warning stack-sm">
-            <div class="font-bold c-warning">☠️ 毒素三段門檻（每回合扣對手雙抗）</div>
+
+          <!-- Ult Clash -->
+          <div class="subcard stack-sm">
+            <div class="font-bold text-sm c-error">💥 絕招對撞（為何別用高境界撞低境界！）</div>
+            <p class="c-muted">雙方同回合放絕招 → <strong>雙方皆不受傷</strong>，高境界必勝低境界：</p>
             <ul class="c-muted">
-              <li><strong>血毒：</strong>50→扣5%血｜100→扣10%血+3%氣｜<strong>150→直接扣50%當前血並歸0</strong></li>
-              <li><strong>神經毒：</strong>50→20%失誤｜100→40%失誤全降15%｜<strong>150→100%失誤且受傷×3！</strong></li>
+              <li><strong>優勢方（贏家）：</strong>消耗 <strong>80%</strong> 絕招耗氣！</li>
+              <li><strong>劣勢方（輸家）：</strong>僅消耗 <strong>20%</strong> 絕招耗氣 ＋ 陷入「虛脫」2 回合。</li>
+              <li><strong>同境界平手：</strong>雙方各耗 <strong>50%</strong> 氣且<strong>雙方皆虛脫</strong>。</li>
+            </ul>
+            <div class="inner-card c-error" style="margin-top:4px;">
+              <strong>血虧實例：</strong>勇敢境界三（60氣）撞贏莽夫境界一（30氣），你噴掉 <strong>48 氣</strong>，對手只噴 <strong>6 氣</strong>！除非刻意騙虛脫，否則別亂對撞！
+            </div>
+          </div>
+
+          <!-- Realm dynamic buff -->
+          <div class="subcard stack-sm">
+            <div class="font-bold text-sm c-success">✨ 境界增傷／減傷與「回合內動態升降」</div>
+            <p class="c-muted">達境界一／二／三時，<strong>連普通捅人與暗器都享有境界增傷＋額外 6 面骰＋自身減傷！</strong>（例：境界一實測約 ×1.1 增傷 + 3 顆 6 面骰，守方約 ×0.95 減傷）。</p>
+            <div class="inner-card c-muted" style="margin-top:4px;">
+              <strong>回合內動態改變（實測證實！）：</strong><br/>
+              • 敵先捅我 → 我回氣剛跨入境界一 → 我反手捅回去<strong>立刻吃到境界增傷</strong>！<br/>
+              • 敵剛卡境界一放絕招 → 我<strong>嘴攻先吸氣</strong> → 對手<strong>直接跌出境界一</strong>，失去境界增傷才打出絕招！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 完整異常狀態與 Buff 速查表 -->
+      <div class="card stack-md">
+        <div>
+          <h2>二、所有異常狀態／Buff 精準數值＆判定細則</h2>
+          <p class="text-xs c-muted" style="margin-top:4px;">包含「提防暗器 6 大細則」與「毒性每回合扣抗性例外規則」。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>狀態名稱</th>
+                <th class="tc">持續回合</th>
+                <th>精準效果</th>
+                <th>觸發條件與重要例外細節</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold c-error nowrap">😡 憤怒</td>
+                <td class="tc nowrap">3 回合</td>
+                <td>只能選「捅人」，傷害 <strong>×1.5（+50%）</strong>，但 <strong>50% 機率 Miss</strong>。</td>
+                <td class="c-muted">嘴攻命中依對手「修養（瘋狂→君子）」機率觸發。若氣不夠捅人→強制「閒置（+15氣+虛脫）」；<strong>莽夫／勇敢不會因憤怒缺氣虛脫</strong>。</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-warning nowrap">😰 膽怯</td>
+                <td class="tc nowrap">3 回合</td>
+                <td><strong>無法自然回復氣力</strong>（每回合自然回氣變 0）。</td>
+                <td class="c-muted">捅人後依自身「性情（懦夫高機率→莽夫不膽怯）」判定；<strong>每場戰鬥最多只會觸發 1 次</strong>。</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-error nowrap">😵 虛脫</td>
+                <td class="tc nowrap">2 回合</td>
+                <td>造成傷害 <strong>-90%</strong>（幾乎打不出傷害）。</td>
+                <td class="c-muted">由「無招可用閒置」或「絕招對撞落敗／平手」觸發。<strong>注意：因神經毒麻痺行動失敗而閒置時，會 +15 氣但不會虛脫！</strong></td>
+              </tr>
+              <tr>
+                <td class="font-bold c-primary nowrap">🩸 血毒（中毒）</td>
+                <td class="tc nowrap">LV1/2 持續<br/>LV3 1回合</td>
+                <td>以<strong>當下血量</strong>（非上限！）結算：<br/>LV1(50)：扣 5% 血<br/>LV2(100)：扣 10% 血 + 3% 當下氣<br/>LV3(150)：扣 <strong>50% 當下血</strong>並歸 0</td>
+                <td class="c-muted">雙方動完先扣「抗毒」再判等級。<strong>例外：</strong>原本 ≥50 扣完抗毒變 &lt;50，當回合仍視同 LV1 扣血！累積一衝到 150 直接爆 LV3。</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-info nowrap">⚡ 神經毒（麻痺）</td>
+                <td class="tc nowrap">LV1/2 持續<br/>LV3 3回合</td>
+                <td>LV1(50)：嘴/輕 -10%，20% 行動無效<br/>LV2(100)：嘴/輕/攻/防 -15%，40% 無效<br/>LV3(150)：<strong>100% 行動無效</strong>、標註受傷 ×3 並歸 0</td>
+                <td class="c-muted">結算同血毒（扣「抗麻」）。註：舊版曾有 LV3 三倍傷未生效 Bug，但連續 3 回合 100% 封鎖行動已足以白打收頭！</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-warning nowrap">😤 迎難而上</td>
+                <td class="tc nowrap">1 回合</td>
+                <td><strong>捅人不會被暗器打斷</strong>。</td>
+                <td class="c-muted">莽夫／勇敢（或任何處於<strong>憤怒狀態</strong>的人！）被暗器命中後獲得。身上已有 Buff 時當回合不會重複刷新；有「蠻勇」技能者不觸發。</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-success nowrap">🛡️ 提防暗器</td>
+                <td class="tc nowrap">1 回合<br/>或觸發1次</td>
+                <td>機率免除暗器傷害：<br/>LV1（中庸）<strong>60%</strong>｜LV2（謹慎）<strong>70%</strong>｜LV3（懦夫）<strong>80%</strong></td>
+                <td class="c-muted"><strong>關鍵坑點：</strong>就算成功發動變成 0 傷害，<strong>對方的嘴攻／捅人依然會被打斷</strong>，且照常觸發受攻擊回氣！備揍扣血也算命中，但迴避/招架不算。</td>
+              </tr>
+              <tr>
+                <td class="font-bold c-primary nowrap">💫 震撼</td>
+                <td class="tc nowrap">視技能</td>
+                <td>守方易傷（乘算關係），大幅放大後續傷害（至少約 1.5 倍潛力）。</td>
+                <td class="c-muted">來自《鐵臂神拳》《逍遙遊腿法》《點蒼劍譜》等技能，因屬於守方乘算，與攻方增傷相乘收益極高！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. 互動計算器：爆發 6 面骰 + 毒性疊層 -->
+      <div class="card stack-md">
+        <div>
+          <h2>三、實戰數值試算器：武器 6 面骰子 ＆ 毒性幾回合爆 150？</h2>
+          <p class="text-xs c-muted" style="margin-top:4px;">搞懂「爆發骰子 = 擲 N 顆 6 面骰（每顆 1–6，期望 3.5）」與「毒性扣除抗性後的真實疊層」。</p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Dice Calc -->
+          <div class="subcard stack-md">
+            <div class="font-bold text-sm">🎲 武器／攻擊爆發骰子（1d6）速算</div>
+            <div class="flex flex-wrap gap-1" id="dice-presets">
+              <button class="icon-btn dice-preset" data-base="50" data-dice="15">唐門菁英小劍 (50+15骰)</button>
+              <button class="icon-btn dice-preset" data-base="30" data-dice="40">唐門傳承小劍 (30+40骰)</button>
+              <button class="icon-btn dice-preset" data-base="85" data-dice="0">瀝泉小劍 (85+0骰)</button>
+              <button class="icon-btn dice-preset" data-base="80" data-dice="20">雷火彈 (80+20骰)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="flex items-center gap-1 font-semi">固定傷害：<input id="calc-base" type="number" min="0" max="500" value="50" class="num-input" /></label>
+              <label class="flex items-center gap-1 font-semi">爆發骰子數：<input id="calc-dice" type="number" min="0" max="200" value="15" class="num-input" /></label>
+            </div>
+            <div id="dice-output" class="inner-card text-xs stack-sm"></div>
+          </div>
+
+          <!-- Poison Calc -->
+          <div class="subcard stack-md">
+            <div class="font-bold text-sm">🧪 毒性疊層推演（每回合先扣對手抗性）</div>
+            <div class="flex flex-wrap gap-1">
+              <button class="icon-btn poison-preset" data-tox="50" data-res="20">範例：50毒 vs 20抗</button>
+              <button class="icon-btn poison-preset" data-tox="70" data-res="25">飛梭+彼岸 (70毒 vs 25抗)</button>
+              <button class="icon-btn poison-preset" data-tox="50" data-res="35">高抗Boss (50毒 vs 35抗)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="flex items-center gap-1 font-semi">單次毒性：<input id="calc-tox" type="number" min="0" max="200" value="50" class="num-input" /></label>
+              <label class="flex items-center gap-1 font-semi">對手雙抗：<input id="calc-res" type="number" min="0" max="150" value="20" class="num-input" /></label>
+            </div>
+            <div id="poison-output" class="inner-card text-xs stack-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 決鬥 5 步傷害公式 + 六維屬性實戰權重 + 必練神技評析 -->
+      <div class="card stack-md">
+        <h2>四、決鬥 5 步傷害公式、六維屬性權重與高階神技解析</h2>
+
+        <div class="formula-bar font-mono">
+          <strong>【5 步傷害結算流程】</strong><br/>
+          ① 初始傷害 ＝ 基礎攻擊/暗器威力 ＋ N 顆 6 面骰（捅人＆絕招共用攻擊爆發骰；暗器獨立用暗器爆發骰）<br/>
+          ② 攻方增傷 ＝ 初始傷害 × (1 ＋ 角色增傷總和) × 境界增傷 ＋ 境界 6 面骰（註：角色增傷為<strong>加法疊加</strong>！）<br/>
+          ③ 命中判定 ＝ 暗器＆絕招判「輕功迴避」；捅人判「防禦／拳掌招架」<br/>
+          ④ 守方減傷 ＝ 命中傷害 × 守方境界減傷 × 守方防禦減傷 × 守方易傷（如「震撼」乘算！）<br/>
+          ⑤ 備揍減傷 ＝ 若守方備揍再乘備揍倍率（0 防約 ×0.65，防禦越高減傷效益遞增，小數點第一位四捨五入）
+        </div>
+
+        <div class="grid grid-2 text-xs">
+          <!-- 6 Stats -->
+          <div class="subcard stack-sm">
+            <div class="font-bold text-sm">📊 體能六維對決鬥＆戰役的真實影響</div>
+            <ul class="c-muted">
+              <li><strong>體力：</strong>最大血量 ＋ 小幅絕招傷害 ＋ 防禦基底（0.2 × 體力）。</li>
+              <li><strong>內力：</strong>中幅攻擊力 ＋ 中幅絕招傷害 ＋ <strong>戰役回氣速度</strong> ＋ 金鐘罩防禦（+0.5 × 內力）。</li>
+              <li><strong>刀劍：</strong><strong>大幅攻擊力</strong>（捅人與小劍系核心）。</li>
+              <li><strong>拳掌：</strong>小幅攻擊力 ＋ <strong>大幅防禦（0.6 × 拳掌）</strong> ＋ 提高對捅人的招架率。</li>
+              <li><strong>輕功（神屬性！）：</strong><strong>雙重計算</strong>——先降敵方暗器命中，再算自身迴避（與對手差 &gt; 50 體感極明顯！）＋ 中幅絕招傷害 ＋ 戰役移動速度。</li>
+              <li><strong>暗器：</strong>暗器威力 ＋ 暗器爆發骰。</li>
+            </ul>
+          </div>
+
+          <!-- Advanced Skills -->
+          <div class="subcard stack-sm">
+            <div class="font-bold text-sm">🌟 高階決鬥神技＆配招避坑（數據實測）</div>
+            <ul class="c-muted">
+              <li><strong>《點蒼劍譜》點破雲關：</strong>連擊 ≥ 2 時絕招只耗 <strong>12 氣</strong>！只要對手不出嘴攻或絕招就能一直點到死，配《翻浪刀法》或《鐵臂神拳》（疊震撼）極強。</li>
+              <li><strong>《流星劍譜》颯踏流星劍：</strong>第 1 回合 4 倍傷；因攻方增傷採<strong>加法</strong>，走颯踏不必硬塞《君子風》等小幅增傷，改堆「爆發骰」與「震撼」效益更高！</li>
+              <li><strong>《金鐘罩》＋ 防禦流：</strong>防禦減傷越疊效益越高！護心鏡(50)+拳掌體力+不動如山+金鐘罩能把敵人傷害壓到個位數。</li>
+              <li><strong>《仙鶴迷蹤拳》（留學飛天門）：</strong>備揍成功獲 2 回合輕功高閃避，搭金鐘罩與醫術極難死。</li>
+              <li><strong>《江湖鬼蜮錄．續》核棗釘：</strong>讓嘴攻在滿足氣量時額外追擊暗器，嘴砲流照樣打傷害！</li>
+              <li><strong>戰鬥介面閱讀術：</strong>看「執行中技能」下方<strong>菱形方塊</strong>＝剩餘次數或回合；滑鼠移到「支援人物頭像」可看本戰限定特殊效果。</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 戰役團戰指南 ==================== -->
+    <!-- ==================== TAB 4: 戰役團戰指南 ==================== -->
     <section id="tab-campaign" class="tab-panel hidden stack-lg">
       <div class="card stack-md">
         <div>
@@ -669,8 +921,8 @@
             <p class="c-muted">你在鍛冶場做的<strong>防具、武器、暗器</strong>與煉丹房的<strong>毒藥</strong>，會直接裝備到所有參戰唐門弟子身上！把護心鏡升滿，等於全軍每個人多 100 血 + 防禦 Lv5。</p>
           </div>
           <div class="result-box soft-success stack-sm">
-            <div class="font-bold text-sm c-success">真相 2：內力決定翻滾與絕招 CD</div>
-            <p class="c-muted">戰役裡趙活的「氣力回復速度」只受<strong>內力屬性</strong>影響。內力越高，翻滾躲集火與放絕招清場的冷卻就越短，生存力翻倍。</p>
+            <div class="font-bold text-sm c-success">真相 2：內力管 CD，輕功管跑速</div>
+            <p class="c-muted">戰役裡<strong>內力</strong>決定翻滾與絕招 CD（氣力回復速度）；<strong>輕功</strong>決定移動速度。兩者撐高後在戰場裡進退自如，絕不會被小兵圍死。</p>
           </div>
           <div class="result-box soft-warning stack-sm">
             <div class="font-bold text-sm c-warning">真相 3：門人數量與向心力 = 兵力</div>
@@ -705,8 +957,8 @@
             <div class="subcard flex flex-wrap items-start gap-2">
               <span class="badge-sq soft-warning c-warning">T3 戰術</span>
               <div style="flex:1; min-width:220px;">
-                <div class="font-bold text-sm">秘笈技能：《孫子兵法》（戰術 Lv5）、《金鐘罩》（戰役金剛罩）、《備急千金要方》（徐如林）</div>
-                <p class="c-muted"><strong>為什麼：</strong>戰術等級強化全戰役戰術技能，且<strong>戰術 ≥ 5 是建立西武林盟的硬門檻</strong>；金鐘罩開盾在團戰極度保命。</p>
+                <div class="font-bold text-sm">秘笈技能：《孫子兵法》（戰術 Lv5）、《金鐘罩》（不壞金身金剛罩）、《備急千金要方》（徐如林）</div>
+                <p class="c-muted"><strong>為什麼：</strong>戰術等級強化全戰役戰術技能（如徐如林、不動如山、侵略如火），且<strong>戰術 ≥ 5 是建立西武林盟的硬門檻</strong>；金鐘罩開盾在團戰極度保命。</p>
               </div>
             </div>
           </div>
@@ -723,17 +975,17 @@
             </ul>
           </div>
           <div class="result-box soft-error stack-sm">
-            <div class="font-bold text-sm c-error">⚠️ 戰役兩大「害死自己人」裝備地雷</div>
+            <div class="font-bold text-sm c-error">⚠️ 戰役兩大「友傷／控場」特殊拋射暗器注意</div>
             <ul class="c-muted">
-              <li><strong>💣 雷火彈（拋射）：</strong>滿級拋射傷害 100、範圍 2，但<strong>對我方友軍傷害同樣超高！</strong>胡亂往混戰人堆丟常常把自家師兄弟全炸飛。</li>
-              <li><strong>🕸️ 神奇球（拋射）：</strong>決鬥雖能上 30 血毒，但在<strong>戰役中會絆住你自己</strong>，走位瞬間卡死被圍毆，極度慎用！</li>
+              <li><strong>💣 雷火彈（拋射）：</strong>滿級拋射傷害 100、範圍 2，但<strong>對我方友軍傷害同樣超高！</strong>胡亂往混戰人堆丟常常把自家師兄弟全炸飛，務必瞄準純敵軍人堆。</li>
+              <li><strong>🕸️ 神奇球（拋射）：</strong>會<strong>絆住趙活自己</strong>（但友軍不受影響！），因此走近戰容易卡死被圍毆；但若躲在最遠後方無腦丟神奇球打陣地戰，反而能靠群體定身以少勝多！</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: 日常與心相循環 ==================== -->
+    <!-- ==================== TAB 5: 日常與心相循環 ==================== -->
     <section id="tab-daily" class="tab-panel hidden stack-lg">
       <div class="card stack-md">
         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -742,9 +994,10 @@
             <p class="text-xs c-muted" style="margin-top:4px;">點選下方行動排入本旬行程，檢查每一步是否吃到 <strong>心相 ≥ 65（+3 點紅利）</strong> 或掉進 <strong>≤ 32 危險區</strong>。</p>
           </div>
           <div class="flex flex-wrap gap-1">
-            <button class="icon-btn preset-btn" data-preset="forge_train">範本：打鐵×2→練武→休</button>
-            <button class="icon-btn preset-btn" data-preset="money_tea">範本：行商→打鐵→喝茶</button>
-            <button class="icon-btn preset-btn" data-preset="clear">清空重排</button>
+            <button class="icon-btn preset-btn" data-preset="forge_train">打鐵×2→練武→休</button>
+            <button class="icon-btn preset-btn" data-preset="trade_train2">行商→練武×2→休</button>
+            <button class="icon-btn preset-btn" data-preset="money_tea">行商→打鐵→喝茶</button>
+            <button class="icon-btn preset-btn" data-preset="clear">清空</button>
           </div>
         </div>
 
@@ -854,7 +1107,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: 鍛造與商店必買 ==================== -->
+    <!-- ==================== TAB 6: 鍛造與商店必買 ==================== -->
     <section id="tab-forge" class="tab-panel hidden stack-lg">
       <div class="card stack-md">
         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -873,17 +1126,17 @@
             </div>
             <div class="inner-card font-mono">唐門制服 Lv10 (59點/1,770兩) → <strong>護心鏡 Lv10</strong> (80點/4,000兩)</div>
             <p class="c-muted"><strong>滿級護心鏡：</strong>決鬥 <strong>+300 血 / +50 備揍減免</strong>；戰役 <strong>全體 +100 血 / 防禦 Lv5</strong>。</p>
-            <p class="c-muted"><strong>為什麼不走輕量化？</strong>護心鏡對一周目容錯率是壓倒性的；除非郁竹線拿「烏蠶寶衣」，否則一路穿到破關！</p>
+            <p class="c-muted"><strong>為什麼不走輕量化？</strong>護心鏡防禦與全體加血對容錯率是壓倒性的；除非走蘭師父「密密縫(+70減免)」或郁竹「烏蠶寶衣(+500血)」或搭飛天門「仙鶴迷蹤拳」，否則護心鏡一路穿到破關！</p>
           </div>
 
           <div class="subcard stack-sm">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold text-sm">🗡️ 武器路線（開局即衝）</span>
-              <span class="badge-sq soft-info c-info">性價比之王</span>
+              <span class="badge-sq soft-info c-info">6面骰真實對比</span>
             </div>
             <div class="inner-card font-mono">唐門小劍 Lv5 (19點) → <strong>唐門菁英小劍 Lv10</strong> (68點/3,400兩)</div>
-            <p class="c-muted"><strong>滿級菁英小劍：</strong>決鬥 <strong>捅人+50 / 爆擊骰15</strong>；戰役 <strong>近戰75 / 爆擊25%</strong>。</p>
-            <p class="c-muted"><strong>為何不必急換「唐門傳承小劍」？</strong>傳承小劍固定傷害較低(30傷/40骰)又吃80點與6,400兩，性價比不如升暗器；特殊線的<strong>瀝泉小劍(85傷)</strong>或<strong>完竟劍(100傷)</strong>才值得換。</p>
+            <p class="c-muted"><strong>滿級菁英小劍：</strong>決鬥 50 + 15d6（<strong>期望 102.5 傷</strong>）、戰役 75 傷/25% 爆，性價比最高！</p>
+            <p class="c-muted"><strong>要不要換「唐門傳承小劍」？</strong>傳承小劍是 30 + 40d6（<strong>決鬥期望高達 170 傷</strong>且吃絕招爆發！），但戰役近戰僅 50 傷且吃 80 點/6,400 兩：<strong>打高難決鬥追求極限輸出值得升，若只求穩通或打團戰，留菁英小劍把點數給暗器/防具更省！</strong>後期路線限定<strong>瀝泉小劍(85傷+25減免)</strong>與<strong>完竟劍(100傷)</strong>則極強。</p>
           </div>
 
           <div class="subcard stack-sm">
@@ -894,7 +1147,7 @@
             <ul class="c-muted">
               <li><strong>毒殺控場（平射）：</strong>脫手鏢 Lv5 → <strong>飛梭 Lv10</strong>（血毒20/神經毒20/命中+15）→ 規模3進階 <strong>無形箭</strong>（30傷+雙毒20）</li>
               <li><strong>純直傷穩定（平射）：</strong>脫手鏢 Lv10 → <strong>鐵橄欖 Lv10</strong>（決鬥50傷、戰役65傷/35%爆擊）</li>
-              <li><strong>拋射爆發：</strong>鞭炮 Lv5 → 流星箭 Lv10 → <strong>雷火彈 Lv10</strong>（決鬥80傷+20骰，團戰注意友傷！）</li>
+              <li><strong>拋射核爆：</strong>鞭炮 Lv5 → 流星箭 Lv10 → <strong>雷火彈 Lv10</strong>（決鬥 80 + 20d6＝<strong>期望 150 傷！</strong>團戰注意友傷）</li>
             </ul>
           </div>
 
@@ -905,7 +1158,7 @@
             </div>
             <div class="inner-card font-mono">赤煉砂 Lv10 → 三陰蟲草膠 (規模2) → <strong>彼岸仙香</strong> (規模3)</div>
             <p class="c-muted"><strong>滿級彼岸仙香：</strong>決鬥 <strong>血毒50 / 神經毒40 / 雙抗35</strong>；戰役 <strong>全體中毒＆麻痺 Lv3</strong>。</p>
-            <p class="c-muted"><strong>為何值得點？</strong>莽夫流前期點赤煉砂/烏水仙補雙抗防毒殺；暗器流靠煉丹毒藥把神經毒推上 150 麻痺斬殺線！</p>
+            <p class="c-muted"><strong>為何值得點？</strong>莽夫流前期點赤煉砂/烏水仙補雙抗防毒殺；暗器流靠煉丹毒藥直接把神經毒推上 150 三回合定身線！</p>
           </div>
         </div>
       </div>
@@ -951,7 +1204,7 @@
 
   <script>
     // ==================== PERSISTENCE & THEME ====================
-    const STORAGE_KEY = 'huoxia_playbook_state_v1';
+    const STORAGE_KEY = 'huoxia_playbook_state_v2';
     function loadState() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
       catch { return {}; }
@@ -962,7 +1215,6 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
     }
 
-    // Theme init
     const themeBtn = document.getElementById('theme-toggle');
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
@@ -978,18 +1230,14 @@
       saveState({ theme: next });
     });
 
-    // iPad Tip Banner
     const ipadTip = document.getElementById('ipad-tip');
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone || saved.tipDismissed) {
-      ipadTip.classList.add('hidden');
-    }
+    if (isStandalone || saved.tipDismissed) ipadTip.classList.add('hidden');
     document.getElementById('dismiss-tip').addEventListener('click', () => {
       ipadTip.classList.add('hidden');
       saveState({ tipDismissed: true });
     });
 
-    // Service Worker registration for offline iPad use
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1000,9 +1248,11 @@
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
     function activateTab(tabId) {
-      tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tabId ? 'true' : 'false'));
-      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tabId));
-      saveState({ activeTab: tabId });
+      const valid = Array.from(tabBtns).some(b => b.dataset.tab === tabId);
+      const id = valid ? tabId : 'compass';
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + id));
+      saveState({ activeTab: id });
     }
     tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
     if (saved.activeTab) activateTab(saved.activeTab);
@@ -1088,9 +1338,9 @@
         y1_early: {
           duel: {
             title: '去鍛冶場猛打鐵（8點/動）！把「唐門小劍 Lv5 → 菁英小劍」與「制服」點起來',
-            how: '1. 高心相優先衝<strong>鍛冶場打鐵</strong>（拿 5+3=8 鍛造點 + 刀劍屬性）。<br/>2. 門派規模升 2 前先把「唐門小劍」點到 Lv5、「唐門制服」往 Lv10 推。<br/>3. 記得找四師兄買《龜息功》《江湖鬼蜮錄》（或留錢給黑衣人骰秘笈後再集中練武）。',
-            why: '開局武學秘笈少、數值低，練 1 次武只加一點點屬性；但打鐵升級武器與防具的數值加成是<strong>立即且巨幅的</strong>，初期靠武器傷害就能一路捅贏山賊與飛石幫。',
-            avoid: '別忘了打鐵會扣「修養」！修養掉太多會變暴躁，記得穿插「正心堂」或去男弟子房喝「納溪梅嶺/蒙頂露芽」拉回來。'
+            how: '1. 高心相優先衝<strong>鍛冶場打鐵</strong>（拿 5+3=8 鍛造點 + 刀劍屬性）。<br/>2. 門派規模升 2 前先把「唐門小劍」點到 Lv5、「唐門制服」往 Lv10 推。<br/>3. 記得找四師兄買《龜息功》《江湖鬼蜮錄》《八荒奪路逃》（補輕功防暗算與迴避）。',
+            why: '實測武器與爆發骰佔總輸出的 33%～40%，回報率是前期練功的 3～5 倍！把武器和制服先墊起來，初期山賊、飛石幫與各路切磋都能穩穩捅過。',
+            avoid: '別忘了打鐵會扣「修養」！修養掉太多容易在決鬥被嘴攻激怒（強制捅人＋50% Miss），記得穿插「正心堂」或喝茶拉回來。'
           },
           campaign: {
             title: '全力推進「唐門制服 Lv10 → 護心鏡」開發，並顧好門派貢獻與規模',
@@ -1106,8 +1356,8 @@
           },
           stats: {
             title: '缺學問去「講經堂」，缺修養/內力去「正心堂冥想」，缺輕功/體力去「後山挑柴」',
-            how: '• <strong>學問（學孫子兵法/醫書門檻）：</strong>講經堂庶務（高心相學問+2、修養+1、三師兄好感+1）。<br/>• <strong>修養 &amp; 內力：</strong>正心堂冥想（心相只扣 8–10，高心相內力+2、修養+1）。<br/>• <strong>輕功 &amp; 體力：</strong>後山挑柴（+13貢獻、+體力+輕功+性情）。',
-            why: '很多頂級秘笈（如《孫子兵法》需學問 ≥ 20～80、《備急千金要方》需學問 ≥ 10）卡的是屬性前置，提前在第一年墊高，中後期拿到秘笈才能立刻練。',
+            how: '• <strong>學問（看破機率＆孫子兵法門檻）：</strong>講經堂庶務（高心相學問+2、修養+1、三師兄好感+1）。<br/>• <strong>修養 &amp; 內力：</strong>正心堂冥想（心相只扣 8–10，高心相內力+2、修養+1）。<br/>• <strong>輕功 &amp; 體力：</strong>後山挑柴（+13貢獻、+體力+輕功+性情）。',
+            why: '很多頂級秘笈（如《孫子兵法》需學問 ≥ 20～80、《備急千金要方》需學問 ≥ 10）卡的是屬性前置；高輕功更是雙重影響命中與迴避！',
             avoid: '想走「懦夫暗器流」的話，少去後山挑柴（會加性情）；想走「莽夫捅人流」則相反，少去講經堂降性情。'
           }
         },
@@ -1116,7 +1366,7 @@
             title: '開始「打鐵×2 → 後山練武 → 休息」黃金循環，定型你的戰鬥流派！',
             how: '1. 規模 2 後立刻把<strong>唐門菁英小劍 Lv10</strong>（捅人流）或<strong>飛梭/鐵橄欖 Lv10</strong>（暗器流）打滿。<br/>2. 在心相 ≥ 65 時去<strong>後山練武（拿 8 武學點）</strong>，主修對應流派秘笈（如點蒼/南宮/江湖鬼蜮錄/論語→戰神語錄）。',
             why: '第一年下半年起會遇到較強的江湖敵人與第二年留學考核，必須讓「滿級二階武器 + 核心秘笈被動技能」同步成型。',
-            avoid: '切記檢查自己的「性情」！莽夫/勇敢主練捅人絕招；謹慎/懦夫主練暗器嘴攻備揍，不要性情與打法互相矛盾。'
+            avoid: '切記檢查自己的「性情」！莽夫/勇敢主練捅人絕招；謹慎/懦夫主練暗器嘴攻備揍，性情不合再強的武功都會打到缺氣或膽怯！'
           },
           campaign: {
             title: '護心鏡 Lv10 完工後，補「煉丹毒藥」與「練功場團練」拉向心',
@@ -1139,9 +1389,9 @@
         },
         y2: {
           duel: {
-            title: '高心相鎖死「後山/留學練武（8點）」，把第二年強勢武學與技能點滿',
-            how: '1. <strong>留學崆峒/青城：</strong>善用當地專屬練功/秘笈機會（崆峒四門專屬武學、夏侯蘭拜師、季試獎勵），在無色市集偶遇四師兄別忘買限時書。<br/>2. <strong>留守唐門：</strong>高心相猛衝後山練武 + 補滿二階裝備與毒藥；記得處理「留學生糾紛」拿六大派好感與門人血量。',
-            why: '第二年是主角武力質變黃金期，第二年三月與十月四師兄會上架《龍吟功》《點蒼劍譜》《金鐘罩》《南宮心法》《江湖鬼蜮錄．續》，練滿一兩本即可應付中盤所有強敵。',
+            title: '高心相鎖死「後山/留學練武（8點）」，把第二年強勢武學與輕功點滿',
+            how: '1. <strong>留學崆峒/青城：</strong>善用當地專屬練功/秘笈（飛天門《仙鶴迷蹤拳》與狂拉輕功、玄功門《孔夫子劍》等），在無色市集偶遇四師兄買限時書。<br/>2. <strong>留守唐門：</strong>高心相猛衝後山練武 + 補滿二階裝備與毒藥；買《點蒼劍譜》練出 12 氣「點破雲關」。',
+            why: '第二年是主角武力質變黃金期，把輕功撐高＋練出點破雲關或金鐘罩＋核心毒藥，中盤強敵全都能穩吃。',
             avoid: '在崆峒窩居休息或逛街時也要顧好心相，心相 &lt; 60 窩居很容易觸發「聚眾嘲笑」衝突！'
           },
           campaign: {
@@ -1158,21 +1408,21 @@
           },
           stats: {
             title: '補足「儒學/佛學/道學」前置與「道德/修養」，為第三年路線分歧鋪路',
-            how: '• 想學《戰神語錄》：先把《論語》練滿拿<strong>儒學 Lv2</strong>。<br/>• 想走高道德善路線：多去<strong>藥鋪坐診</strong>（加道德、醫術、煉丹）、鬧市偶遇福韞給香油錢拿佛學秘笈。<br/>• 學問努力推向 50～80 以吃滿《孫子兵法》。',
+            how: '• 想學《戰神語錄》：先把《論語》練滿拿<strong>儒學 Lv2</strong>。<br/>• 想走高道德善路線：多去<strong>藥鋪坐診</strong>（加道德、醫術、煉丹）、鬧市偶遇福韞給香油錢免費拿佛學秘笈甚至金鐘罩。<br/>• 學問努力推向 50～80 以吃滿《孫子兵法》。',
             why: '高道德 + 高修養（君子/好人以上）在大多數劇情事件中擁有更佳對話與好結局分支；而學問與三教等級則是高階秘笈的硬門檻。',
             avoid: '練《孫子兵法》會扣性情、《戰神語錄》會扣處世，注意別不小心把原本要維持的性情區間推歪。'
           }
         },
         y3: {
           duel: {
-            title: '終極爆發成型！鎖定《流星劍譜》與三階武器/彼岸仙香，迎戰絕頂高手',
-            how: '1. 第三年四月四師兄上架<strong>《流星劍譜》（3,500兩）</strong>：練滿解鎖「颯踏流星劍」（決鬥第一回合攻擊×4倍！）。<br/>2. 門派規模 3 後，暗器流升級<strong>無形箭 / 雷火彈 + 彼岸仙香</strong>；捅人流視路線換<strong>瀝泉小劍 / 完竟劍</strong>，或繼續用滿級菁英小劍把點數全砸給後山練功。<br/>3. 決戰前務必把內傷/失魂落魄靠「正心堂冥想」清乾淨！',
-            why: '終盤決鬥（武林大會、瑞笙、各派掌門）敵人血量與境界極高，要嘛靠莽夫高傷+第一回合4倍爆發秒殺，要嘛靠懦夫無形箭+彼岸仙香把對方神經毒疊到 150 麻痺三倍傷帶走！',
-            avoid: '決戰前切忌硬吃敵方絕招或亂對撞絕招導致「虛脫」（2回合傷害-90%），看到敵方氣滿果斷用嘴攻干擾或備揍硬吃。'
+            title: '終極爆發成型！鎖定《流星劍譜》、高輕功與三階神兵/彼岸仙香，迎戰瑞笙等絕頂高手',
+            how: '1. 第三年四月買<strong>《流星劍譜》（3,500兩）</strong>：解鎖「颯踏流星劍」（第1回合4倍傷！）。<br/>2. 規模 3 後，暗器流升<strong>雷火彈 / 無形箭 + 彼岸仙香</strong>；捅人流視需求升<strong>唐門傳承小劍(期望170傷)</strong>或路線限定<strong>瀝泉/完竟劍</strong>。<br/>3. 決戰前確認<strong>輕功別太低</strong>（防瑞笙開太白仙跡高閃避）並靠正心堂冥想清掉內傷！',
+            why: '終盤 Boss（如瑞笙）血厚輕功高且帶根性，必須靠「高輕功命中 + 爆發骰／震撼／點破雲關」或「神經毒 150 連封 3 回合」才能穩斬！',
+            avoid: '千萬別拿境界三去對撞對手的境界一絕招（你噴 80% 氣、他只噴 20% 超虧！）——改用嘴攻把他吸出境界或備揍接招更划算！'
           },
           campaign: {
             title: '確認「戰術 ≥ Lv5」＋「護心鏡 Lv10」＋「各派好感/盟友」到位',
-            how: '1. 立刻檢查技能欄的<strong>戰術等級</strong>是否 ≥ 5（靠《孫子兵法》+5 或《楊家練兵操》等），決定能不能建立西武林盟。<br/>2. 確保護心鏡 Lv10、平射暗器 Lv10、彼岸仙香/三陰蟲草膠已裝備。<br/>3. 內力盡量堆高，最後幾旬維持高心相避免意外事件掉狀態。',
+            how: '1. 立刻檢查技能欄的<strong>戰術等級</strong>是否 ≥ 5（靠《孫子兵法》+5 或《楊家練兵操》等），決定能不能建立西武林盟。<br/>2. 確保護心鏡 Lv10、平射暗器 Lv10、彼岸仙香/三陰蟲草膠已裝備。<br/>3. 內力與輕功盡量堆高，最後幾旬維持高心相避免意外事件掉狀態。',
             why: '唐門圍攻戰與西武林大戰是最終驗收：全體護心鏡 + 高戰術技能 + 盟友助陣能讓最慘烈的守城戰變成熱血反推！',
             avoid: '大戰前千萬記得多存幾個獨立存檔（例如武林大會前、回唐門點行動前），方便切換不同結局分支。'
           },
@@ -1234,120 +1484,160 @@
           mangfu: {
             cmd: '🗡️ 捅人（首選）',
             cls: 'soft-error c-error',
-            why: '莽夫捅人只耗 5 氣、每回合自然回 7 氣，開局直接捅人完全是「正氣量循環」；還能直接打斷敵方開局嘴攻，學了《流星劍譜》第一回合更是 4 倍傷害！',
-            next: '連續捅人壓血＋存氣，等氣滿境界二/三直接開絕招收頭。'
+            why: '莽夫捅人只耗 5 氣、每回合自然回 7 氣，開局直接捅人就是正氣量循環；還能必定打斷敵方開局嘴攻（就算沒中照斷！），學了《流星劍譜》第 1 回合更直接 4 倍傷害！',
+            next: '連續捅人壓血＋跨入境界一/二（連普攻都能吃到境界增傷！），等窗口開絕招收頭。'
           },
           mid: {
-            cmd: '🎯 暗器 或 🗡️ 捅人（看武器/暗器強度）',
+            cmd: '🎯 暗器 或 🗡️ 捅人（看對手性情＆我方裝備）',
             cls: 'soft-info c-info',
-            why: '中庸捅人與暗器都耗 7 氣。開局敵方氣低不會放絕招，暗器優先度高於捅人與嘴攻，先手打斷順便上第一層血毒/神經毒最穩；若刀劍遠強於暗器則直接捅人。',
-            next: '點敵方頭像旁資訊偷看對手性情：對莽夫見好就收，對懦夫持續施壓。'
+            why: '中庸捅人與暗器都耗 7 氣。若對手是莽夫（被暗器反而 -3 氣、被捅會 +4 氣），開局丟暗器最賺；若我方刀劍強於暗器且對手愛嘴攻，直接捅人必斷嘴攻。',
+            next: '開戰務必點敵方頭像看「性情＋修養＋抗毒抗麻」，立刻決定走壓制還是毒殺。'
           },
           nuofu: {
-            cmd: '🎯 暗器（先手疊毒）或 🗣️ 嘴攻（白嫖回氣）',
+            cmd: '🎯 暗器（先手疊毒）或 🗣️ 嘴攻（白嫖 +3 氣）',
             cls: 'soft-info c-info',
-            why: '懦夫暗器只耗 3 氣，先手打斷對方捅人/嘴攻並立刻開始疊毒！如果對方愛開局備揍，改按嘴攻不只自己 +3 氣，還偷對方 4–13 氣並機率激怒他。',
-            next: '交替「暗器疊毒 → 備揍回氣 / 嘴攻偷氣」，把神經毒推上 100/150。'
+            why: '懦夫暗器只耗 3 氣，先手打斷對方捅人/嘴攻並開始疊毒！若對方氣為 0 或愛備揍，按嘴攻自己白賺 +3 氣（對方 0 氣你依然吸得到 4–13 氣！）還能把低修養敵人罵到憤怒。',
+            next: '交替「暗器疊毒 → 備揍回氣 / 嘴攻偷氣」，千萬別亂捅人（耗 8 氣又會膽怯禁回氣 3 回合！）。'
+          }
+        },
+        sense_attack: {
+          mangfu: {
+            cmd: '⚡ 敵氣滿→🗣️ 嘴攻/🛡️ 備揍｜敵氣低→💥 絕招/🗡️ 對捅',
+            cls: 'soft-error c-error',
+            why: '第六感「蠢蠢欲動」＝敵方下回合必出<strong>捅人 / 暗器 / 絕招</strong>！先看敵方氣量：氣夠放絕招就改嘴攻（把對方吸出境界＋大減傷）或備揍，<strong>別拿高境界對撞低境界</strong>；敵方氣不夠放絕招時，你直接交絕招 100% 打斷他！',
+            next: '若對方是莽夫且你沒氣，記住被捅回 +4 氣（可能剛好跨入境界一反手增傷！），挨暗器則會扣 3 氣。'
+          },
+          mid: {
+            cmd: '⚡ 敵氣滿→🗣️ 嘴攻｜敵氣低→💥 絕招 / 🛡️ 備揍',
+            cls: 'soft-warning c-warning',
+            why: '已知敵人絕不會出嘴攻或備揍！若敵方氣夠放大絕，按<strong>嘴攻</strong>穩剋絕招（減傷降命中兼吸出境界）；若敵方氣低只會捅人/暗器，按<strong>絕招</strong>必斷他，沒氣則按<strong>備揍</strong>穩拿 +3 備揍回氣！',
+            next: '若靠備揍穩穩接下攻擊回滿氣，下回合反手絕招或暗器壓回去。'
+          },
+          nuofu: {
+            cmd: '⚡ 敵氣滿→🗣️ 嘴攻｜敵氣低→🛡️ 備揍（穩賺+5氣！）或 🎯 暗器',
+            cls: 'soft-success c-success',
+            why: '天賜良機！敵人必出攻擊招不會嘴攻你：若敵方氣達絕招線，按<strong>嘴攻</strong>大破絕招兼白回氣；若敵方氣低，按<strong>備揍</strong>保證觸發第二優先「備揍回氣」（耗 2 回 5＝淨賺 +3 氣＋自然回氣），極度安全！',
+            next: '若敵方沒有「迎難而上」，也可以趁敵方要捅人時搶丟暗器先手打斷＋疊毒。'
+          }
+        },
+        sense_defend: {
+          mangfu: {
+            cmd: '🗡️ 捅人（必斷嘴攻＋破備揍）',
+            cls: 'soft-error c-error',
+            why: '第六感「有所防備」＝敵方下回合必出<strong>嘴攻 / 備揍</strong>！千萬別在這回合盲交絕招（撞上嘴攻會被大減傷兼吸氣！）。直接按<strong>捅人</strong>，就算被閃避也 100% 打斷嘴攻，撞備揍也不虧！',
+            next: '如果剛好把對方壓到低氣或血線見底，下回合再看狀況收尾。'
+          },
+          mid: {
+            cmd: '🗣️ 嘴攻（若我方嘴力 ≥ 對方則 100% 必勝！）或 🗡️ 捅人',
+            cls: 'soft-success c-success',
+            why: '<strong>官方實測必勝公式：</strong>嘴攻對嘴攻時「同數值判定主角贏」！只要你的嘴力 ≥ 對手，面對「有所防備」按<strong>嘴攻絕對穩贏</strong>（贏嘴攻＋吸乾備揍氣量＋機率激怒）；若嘴力低於對方，就按<strong>捅人</strong>必斷嘴攻！',
+            next: '若把對方罵到「憤怒」，他接下來 3 回合都只能捅人，戰局完全由你主導。'
+          },
+          nuofu: {
+            cmd: '🗣️ 嘴攻（嘴力 ≥ 對方必勝！）或 🎯 暗器（打備揍照樣疊毒！）',
+            cls: 'soft-success c-success',
+            why: '嘴力 ≥ 對手時按<strong>嘴攻 100% 穩贏</strong>兼自己 +3 氣＋吸對方 4–13 氣！若對方嘴力比你高，就丟<strong>暗器</strong>：命中能打斷嘴攻，就算對手按備揍只要有扣血（未迴避/招架）照樣疊毒！',
+            next: '成功激怒對手後，下一回合立刻切備揍爽賺回氣，或等他缺氣閒置虛脫！'
           }
         },
         enemy_ult: {
           mangfu: {
-            cmd: '🛡️ 備揍（穩健硬吃）或 🗣️ 嘴攻（拚干擾）',
+            cmd: '🗣️ 嘴攻（降傷＋吸出境界！）或 🛡️ 備揍（護心鏡硬扛）',
             cls: 'soft-warning c-warning',
-            why: '千萬別按捅人或暗器（絕招優先度高於兩者會白吃全傷！）。除非確定境界高於對手，否則<strong>別隨便絕招對撞</strong>（輸了虛脫 2 回合傷害 -90%）。嘴力高按嘴攻大減傷+降命中；嘴力低又穿護心鏡就按備揍硬扛！',
-            next: '敵方放完絕招氣見底，下回合立刻恢復捅人強攻。'
+            why: '絕招必打斷捅人＆暗器！實測<strong>嘴攻接絕招通常比備揍更有效</strong>：先結算嘴攻不只大降傷害＆命中，還可能直接把對手吸到掉出境界一（失去境界增傷！）。若我方嘴力極低且防禦極高則按備揍；<strong>千萬別拿境界三去撞對方境界一（你噴 80% 氣、他只噴 20%）！</strong>',
+            next: '對方交完大絕氣見底，下回合立刻恢復捅人強攻。'
           },
           mid: {
-            cmd: '🗣️ 嘴攻（首選干擾）或 🛡️ 備揍',
+            cmd: '🗣️ 嘴攻（首選！降傷＋吸出境界）',
             cls: 'soft-success c-success',
-            why: '嘴攻是唯一優先度高於絕招的指令！成功不只吸掉對方氣量，還會<strong>大幅降低絕招命中率與傷害</strong>，而且中庸嘴攻 0 耗氣。',
+            why: '嘴攻優先度高於絕招且中庸 0 耗氣！只要敵方剛卡在境界門檻，嘴攻先手吸 4–13 氣會直接剝奪他的境界增傷，再大幅削弱絕招命中與傷害。',
             next: '敵方放空絕招後反手暗器或絕招收割。'
           },
           nuofu: {
-            cmd: '🗣️ 嘴攻（絕對首選！）',
+            cmd: '🗣️ 嘴攻（絕對天剋首選！）',
             cls: 'soft-success c-success',
-            why: '簡直天剋！懦夫/謹慎按嘴攻自己反而<strong>+2/+3 回氣</strong>，還吸走敵方 4–13 氣打亂他放絕招的氣量門檻；就算硬放出來，嘴攻也會大幅削弱命中與傷害。',
-            next: '對方沒放出絕招或放空後，趁他氣低補暗器疊毒或開境界絕招。'
+            why: '懦夫/謹慎按嘴攻自己反賺 <strong>+2/+3 氣</strong>，還吸走敵方 4–13 氣（直接打掉境界增傷或乾脆讓他氣不夠放絕招！），就算硬放出來傷害與命中也被砍爛。',
+            next: '對方放空大絕後，趁他氣低補暗器疊毒或開絕招收尾。'
           }
         },
         enemy_angry: {
           mangfu: {
-            cmd: '💥 絕招（有氣必放！）或 🛡️ 備揍',
+            cmd: '💥 絕招（無干擾必中窗口！）或 🛡️ 備揍 / 對捅',
             cls: 'soft-warning c-warning',
-            why: '敵方憤怒時<strong>只能捅人（或氣不夠直接閒置虛脫）</strong>！他絕不可能按嘴攻干擾你的絕招，這是放絕招 100% 必中零風險的最佳窗口！沒氣則備揍或硬捅拚輸出。',
-            next: '注意：憤怒中的敵人中暗器會觸發「迎難而上」，下回合暗器打斷不了他。'
+            why: '敵方憤怒 3 回合只能出捅人（傷害×1.5 但 50% 機率 Miss）！<strong>千萬別在這時嘴攻（捅人就算 Miss 也必斷嘴攻！）</strong>。因為他絕不可能嘴攻干擾，這是你開<strong>絕招</strong>最安全的完美窗口！',
+            next: '注意：憤怒中的敵人被暗器打中必定獲得「迎難而上」（不管他原本是什麼性情！）。'
           },
           mid: {
-            cmd: '💥 絕招（無干擾窗口）或 🎯 暗器（先手打斷捅人）',
+            cmd: '💥 絕招（必中窗口）或 🎯 暗器（若未帶迎難而上）',
             cls: 'soft-info c-info',
-            why: '對手憤怒只會出「捅人」，正好被<strong>絕招</strong>和<strong>暗器</strong>雙雙壓制！有絕招直接灌臉，沒絕招就丟暗器打斷兼上毒。',
-            next: '若用暗器打中憤怒敵人，下回合他會有「迎難而上」，記得切備揍或絕招！'
+            why: '敵人只會出捅人且 50% Miss，<strong>切忌按嘴攻</strong>！有氣果斷交絕招壓制；沒氣且對方身上沒「迎難而上」就丟暗器先手打斷兼疊毒，不然按備揍穩拿回氣。',
+            next: '只要他被你暗器打中就會拿 1 回合「迎難而上」，下回合記得切備揍或絕招！'
           },
           nuofu: {
-            cmd: '🛡️ 備揍（穩賺氣）或 🎯 暗器（若未帶迎難而上）',
+            cmd: '🛡️ 備揍（穩賺 +5 氣＋等他 50% Miss！）或 🎯 暗器',
             cls: 'soft-success c-success',
-            why: '敵人只會傻傻捅人：你按備揍只耗 2 氣卻能<strong>減傷＋挨打 +5 氣（淨賺 +3 氣＋自然回氣）</strong>！若敵人沒「迎難而上」且毒素快到 150 斬殺線，果斷丟暗器引爆。',
-            next: '如果敵人憤怒但氣不夠捅人，他會直接閒置+虛脫，直接白嫖暗器或絕招！'
+            why: '<strong>千萬別嘴攻！</strong>對手憤怒只會捅人，按備揍只耗 2 氣卻能減傷＋等他 50% Miss，而且<strong>不管他有沒有 Miss 你都穩拿 +5 備揍回氣</strong>！若對手非莽夫/勇敢且氣不夠捅人，他會直接「閒置 + 虛脫」，白送你兩回合免費輸出！',
+            next: '存滿氣或等他虛脫時直接開絕招／暗器引爆毒傷。'
           }
         },
         enemy_yingshang: {
           mangfu: {
-            cmd: '🗡️ 捅人對拚 或 💥 絕招壓制',
+            cmd: '💥 絕招（必打斷！）或 🗡️ 捅人對拚',
             cls: 'soft-error c-error',
-            why: '莽夫/勇敢敵人中暗器後會獲得「迎難而上」1 回合——<strong>捅人不會被暗器阻止</strong>！這回合千萬別再丟暗器，直接用絕招壓過捅人或硬捅回去。',
-            next: '等「迎難而上」1 回合結束後，戰局恢復正常。'
+            why: '「迎難而上」持續 1 回合，讓對方捅人<strong>免疫暗器打斷</strong>（但不免疫絕招打斷！）。這回合絕不丟暗器，直接用絕招反壓或硬捅對拚。',
+            next: '1 回合後迎難而上自動消失（就算沒發動也會消失）。'
           },
           mid: {
-            cmd: '🛡️ 備揍 或 💥 絕招',
+            cmd: '🛡️ 備揍（穩吃回氣）或 💥 絕招',
             cls: 'soft-warning c-warning',
-            why: '「迎難而上」讓敵人本回合免疫暗器打斷，他極高機率直接衝上來捅人！按備揍吃減傷順便回氣，或有氣直接用絕招反壓他捅人。',
-            next: '撐過這 1 回合後，下一回合就能重新用暗器打斷他。'
+            why: '對手極高機率趁「迎難而上」衝上來捅人，別再丟暗器送頭！改按<strong>備揍</strong>穩拿減傷與 +3 回氣，或直接交絕招壓過捅人。',
+            next: '撐過這 1 回合後即可重新用暗器控場。'
           },
           nuofu: {
-            cmd: '🛡️ 備揍（最穩）或 💥 絕招',
+            cmd: '🛡️ 備揍（核心節奏：暗器 → 備揍 → 暗器！）',
             cls: 'soft-success c-success',
-            why: '很多暗器流新手會連按兩回合暗器，結果第二回合撞在莽夫「迎難而上」上白白挨一刀！正確節奏是：<strong>暗器 → 備揍（騙他捅人順便賺 +5 氣）→ 暗器</strong>，完美卡死莽夫！',
-            next: '下回合迎難而上消失，立刻補暗器疊神經毒/血毒。'
+            why: '暗器流打莽夫/勇敢（及憤怒敵人）的黃金節奏：第一回合暗器打斷兼扣他氣 → 第二回合敵有迎難而上，你按<strong>備揍</strong>騙他捅人並穩拿 <strong>+5 備揍回氣</strong>（耗 2 回 5 淨賺氣！）→ 第三回合迎難而上消失再丟暗器！',
+            next: '若對方是中庸/謹慎/懦夫（獲得的是「提防暗器」），注意連丟暗器雖可能 0 傷害但<strong>依然能打斷他行動</strong>！'
           }
         },
         enemy_turtle: {
           mangfu: {
-            cmd: '🗡️ 捅人（破嘴攻）或 💥 絕招',
+            cmd: '🗡️ 捅人（就算被閃避也 100% 打斷嘴攻！）',
             cls: 'soft-error c-error',
-            why: '捅人優先度高於嘴攻（就算失敗也能打斷嘴攻），不怕他偷氣！對方狂按備揍，莽夫高傷武器配捅人照樣磨死他，存滿境界直接絕招破防。',
-            next: '若對方修養低（暴躁/瘋狂），偶爾也能捅到他膽怯。'
+            why: '捅人優先度壓死嘴攻，哪怕被迴避也不會讓他吸到氣！面對愛備揍的敵人，莽夫高傷武器配捅人存滿境界（連捅人都吃境界增傷）就能硬破防。',
+            next: '對方氣低或被打出破綻時再交絕招，別把絕招撞在他嘴攻上。'
           },
           mid: {
-            cmd: '🗣️ 嘴攻（破備揍）或 🎯 暗器（破嘴攻）',
+            cmd: '🗣️ 嘴攻（破備揍＋比嘴力）或 🎯 暗器（斷嘴攻＋對備揍疊毒）',
             cls: 'soft-info c-info',
-            why: '對手龜甲備揍時按「嘴攻」不只偷他氣，還能把他罵到「憤怒」逼他放棄防守改出捅人；對手愛嘴攻則用暗器或捅人直接打斷。',
-            next: '逼出憤怒後，戰局就完全照你的節奏走了。'
+            why: '對手龜備揍就用嘴攻吸他氣兼罵成憤怒；對手愛嘴攻就用暗器／捅人打斷。記住：<strong>暗器打在備揍上只要扣血照樣疊毒</strong>！',
+            next: '把龜甲罵進憤怒狀態，他的備揍回氣循環瞬間瓦解。'
           },
           nuofu: {
-            cmd: '🗣️ 嘴攻（把龜甲罵醒）＋ 🎯 暗器疊毒',
+            cmd: '🗣️ 嘴攻（罵醒龜甲＋賺 +3 氣）＋ 🎯 暗器無視防禦疊毒',
             cls: 'soft-success c-success',
-            why: '血毒/神經毒無視防禦備揍！穿插嘴攻把對手罵到「憤怒」取消他的備揍回氣循環，同時持續用暗器把血毒堆到 150 直接炸掉他 50% 血量。',
-            next: '若已練成《戰神語錄》（孟子曰），敵人憤怒時嘴攻還能造成額外重創！'
+            why: '血毒與神經毒無視備揍減傷！穿插嘴攻把對手罵到「憤怒」拆掉他的防守節奏，同時把血毒堆上 150 直接炸掉 50% 當下血量，或把神經毒推上 150 連封 3 回合！',
+            next: '有《戰神語錄》（孟子曰）或《江湖鬼蜮錄．續》（核棗釘）時，嘴攻還能直接打高額傷害！'
           }
         },
         my_ult: {
           mangfu: {
-            cmd: '💥 絕招（確認敵方不會嘴攻就果斷放！）',
+            cmd: '💥 絕招（避開敵嘴攻＆避開高撞低對撞！）',
             cls: 'soft-error c-error',
-            why: '絕招必壓制捅人與暗器，且當回合敵方挨打不會回氣！唯一要注意的是<strong>別撞上敵方嘴攻（大減傷）或同回合絕招對撞</strong>。最佳時機：敵方「憤怒」或剛中「神經毒 LV3（受傷×3倍！）」時放絕招秒殺！',
-            next: '莽夫境界三耗 72 氣較高，有時境界二（50氣）收頭更穩更靈活。'
+            why: '絕招必斷捅人＆暗器，且本回合雙方無受攻擊回氣。<strong>兩大禁區：</strong>① 敵方氣也滿時別拿高境界去撞他低境界（你噴 80% 氣超虧）；② 敵方「有所防備」別亂放（會被嘴攻大減傷兼吸出境界）。最佳窗口：敵方<strong>憤怒、蠢蠢欲動(氣低)、或中神經毒 LV3</strong>！',
+            next: '如果氣夠境界三但怕對撞，先普攻享受境界三增傷與減傷也是高手常見打法！'
           },
           mid: {
-            cmd: '💥 絕招（挑敵方憤怒 / 神經毒 / 低氣時放）',
+            cmd: '💥 絕招（挑敵方憤怒 / 神經毒 LV3 / 低氣蠢蠢欲動時放）',
             cls: 'soft-warning c-warning',
-            why: '先看敵方剩餘氣量：敵方氣也快滿小心對撞虛脫；敵方氣低或憤怒就果斷交絕招收尾。',
-            next: '若敵方是高嘴力懦夫型，先用暗器把神經毒疊到 LV3（100%失誤＋受傷×3），下回合絕招必中秒殺！'
+            why: '確認敵方不會按嘴攻、且不會發生虧氣的絕招對撞後果斷交招！提醒：如果敵人身上掛著「震撼」Debuff，絕招會吃到乘算巨額增傷。',
+            next: '如果放完絕招沒死，記得留意自己氣量掉回低谷後的下回合防禦。'
           },
           nuofu: {
-            cmd: '💥 絕招（配合神經毒 LV3 三倍傷核爆！）',
+            cmd: '💥 絕招（神經毒 LV3 封鎖 3 回合期間放心核爆！）',
             cls: 'soft-info c-info',
-            why: '懦夫流最強收頭連招：先用暗器把敵方<strong>神經毒累積到 150（LV3：100% 行動失敗且受傷 3 倍）</strong>，下一回合直接放絕招，敵人無法嘴攻也無法閃避，吃滿 3 倍絕招傷害蒸發！',
-            next: '如果敵方神經毒還沒滿且嘴力極高，寧可先丟暗器或嘴攻，別盲放絕招被對方嘴攻白白化解。'
+            why: '懦夫流最穩收頭法：先把對手<strong>神經毒疊到 150（LV3：連續 3 回合 100% 行動無效！）</strong>，這 3 回合內對手既不能嘴攻也不能對撞，你愛怎麼存氣、開境界三絕招或連丟暗器全都是免費靶子！',
+            next: '若神經毒還沒 150 且敵人高嘴力，寧可繼續「暗器＋嘴攻」控場，不冒險交絕招。'
           }
         }
       };
@@ -1369,7 +1659,89 @@
     bindPillGroup('duel-situation', duelState.situation, v => { duelState.situation = v; saveState({ situation: v }); renderDuelAdvice(); });
     renderDuelAdvice();
 
-    // ==================== TAB 4: MOOD LOOP SIMULATOR ====================
+    // ==================== TAB 3: DICE & POISON CALCULATORS ====================
+    const calcBase = document.getElementById('calc-base');
+    const calcDice = document.getElementById('calc-dice');
+    const diceOut = document.getElementById('dice-output');
+
+    function renderDiceCalc() {
+      const base = Math.max(0, parseInt(calcBase.value, 10) || 0);
+      const dice = Math.max(0, parseInt(calcDice.value, 10) || 0);
+      const minD = base + dice * 1;
+      const avgD = +(base + dice * 3.5).toFixed(1);
+      const maxD = base + dice * 6;
+      diceOut.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span>傷害區間：<strong class="font-mono">${minD} ～ ${maxD}</strong></span>
+          <span class="badge-sq soft-primary c-primary">期望傷害：${avgD}</span>
+        </div>
+        <div class="c-muted">
+          拆解：固定 <strong>${base}</strong> ＋ ${dice} 顆 6 面骰（${dice}～${dice * 6}，每骰平均 3.5）。骰子數越多，實際傷害會越集中在平均值 <strong>${avgD}</strong> 附近！
+        </div>
+      `;
+    }
+    calcBase.addEventListener('input', renderDiceCalc);
+    calcDice.addEventListener('input', renderDiceCalc);
+    document.querySelectorAll('.dice-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        calcBase.value = btn.dataset.base;
+        calcDice.value = btn.dataset.dice;
+        renderDiceCalc();
+      });
+    });
+    renderDiceCalc();
+
+    const calcTox = document.getElementById('calc-tox');
+    const calcRes = document.getElementById('calc-res');
+    const poisonOut = document.getElementById('poison-output');
+
+    function renderPoisonCalc() {
+      const tox = Math.max(0, parseInt(calcTox.value, 10) || 0);
+      const res = Math.max(0, parseInt(calcRes.value, 10) || 0);
+      if (tox === 0) {
+        poisonOut.innerHTML = `<div class="c-muted">請輸入單次暗器毒性（例如 50）。</div>`;
+        return;
+      }
+      if (tox <= res && tox < 150) {
+        poisonOut.innerHTML = `<div class="c-error font-bold">⚠️ 單次毒性 (${tox}) ≤ 對手抗性 (${res})！每回合會被全數扣光，永遠疊不上去！</div><div class="c-muted">例外：若單次毒性 ≥ 50，雖被扣完仍會當回合觸發一次 LV1，但無法累積到 LV2/LV3。請升級毒藥或改走直傷！</div>`;
+        return;
+      }
+      let cur = 0;
+      const lines = [];
+      let boomTurn = null;
+      for (let t = 1; t <= 6; t++) {
+        const beforeRes = cur + tox;
+        if (beforeRes >= 150) {
+          lines.push(`<div><strong>第 ${t} 回合：</strong>${cur} + ${tox} = <strong class="c-error">${beforeRes}（滿 150 觸發 LV3！清零）</strong></div>`);
+          boomTurn = t;
+          cur = 0;
+          break;
+        }
+        const afterRes = Math.max(0, beforeRes - res);
+        let lv = '無效';
+        if (afterRes >= 100) lv = '<strong class="c-warning">LV2</strong>';
+        else if (afterRes >= 50) lv = '<strong class="c-info">LV1</strong>';
+        else if (beforeRes >= 50 && afterRes < 50) lv = '<strong class="c-info">LV1（例外保留!）</strong>';
+        lines.push(`<div><strong>第 ${t} 回合：</strong>${cur} + ${tox} − ${res} = <strong class="font-mono">${afterRes}</strong> → ${lv}</div>`);
+        cur = afterRes;
+      }
+      const badge = boomTurn
+        ? `<span class="badge-sq soft-success c-success">🎯 連續命中 ${boomTurn} 回合引爆 LV3！</span>`
+        : `<span class="badge-sq soft-warning c-warning">需要超過 6 回合才達 150（建議提升毒性）</span>`;
+      poisonOut.innerHTML = `<div>${badge}</div><div class="stack-sm c-muted" style="margin-top:6px;">${lines.join('')}</div>`;
+    }
+    calcTox.addEventListener('input', renderPoisonCalc);
+    calcRes.addEventListener('input', renderPoisonCalc);
+    document.querySelectorAll('.poison-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        calcTox.value = btn.dataset.tox;
+        calcRes.value = btn.dataset.res;
+        renderPoisonCalc();
+      });
+    });
+    renderPoisonCalc();
+
+    // ==================== TAB 5: MOOD LOOP SIMULATOR ====================
     const SIM_ACTIONS = [
       { id: 'forge', label: '⚒️ 打鐵 (-16)', delta: -16, bonus65: true, note: '鍛造點 5→8，扣修養' },
       { id: 'train', label: '⛰️ 後山練武 (-20)', delta: -20, bonus65: true, note: '武學點 5→8（≥65必吃!）' },
@@ -1490,6 +1862,7 @@
       btn.addEventListener('click', () => {
         const p = btn.dataset.preset;
         if (p === 'forge_train') { initMoodSlider.value = 100; simQueue = ['forge', 'forge', 'train', 'cane']; }
+        else if (p === 'trade_train2') { initMoodSlider.value = 100; simQueue = ['trade', 'train', 'train', 'cane']; }
         else if (p === 'money_tea') { initMoodSlider.value = 100; simQueue = ['trade', 'forge', 'train', 'tea']; }
         else { simQueue = []; }
         saveState({ initMood: parseInt(initMoodSlider.value, 10), simQueue });
@@ -1499,7 +1872,7 @@
     renderSimButtons();
     renderSim();
 
-    // ==================== TAB 4: FACILITY GUIDE ====================
+    // ==================== TAB 5: FACILITY GUIDE ====================
     const FACILITIES = [
       { name: '⚒️ 鍛冶場・打鐵', cat: 'power', cost: '心相 -16｜貢獻 +10', gain: '鍛造點 5（≥65變8）、刀劍+1', why: '<strong>開局 T0 神級設施！</strong>升級武器防具同時強化全唐門弟子。副作用是常扣「修養」，務必定期喝茶或正心堂補回來。' },
       { name: '⛰️ 後山・練武', cat: 'power', cost: '心相 -20', gain: '武學點 5（≥65變8）', why: '<strong>中後期主力變強管道。</strong>強烈建議只在心相 ≥ 65 時進來，多拿 3 點武學點差非常多！還能觸發小師妹烤魚/陪練。' },
@@ -1507,7 +1880,7 @@
       { name: '💰 大門・行商', cat: 'money', cost: '心相 -15｜貢獻 +16', gain: '銀兩 +1,000~3,000、門派資產、嘴力、名聲', why: '<strong>賺錢與刷貢獻最高效率！</strong>嘴力高後更容易大賺。注意：身上錢 ≥ 3,000 且低心相別來，容易賭博輸光(-2,500兩)。' },
       { name: '🍲 伙房・掌廚', cat: 'money', cost: '心相 -9｜貢獻 +13', gain: '廚藝、向心、唐門眾人好感', why: '<strong>低心相消耗刷貢獻＋向心神地！</strong>心相只扣 9，廚藝高後易觸發師妹代班、貪吃龍湘、心血來潮（全員好感+1）。' },
       { name: '🏰 外堡・管家', cat: 'money', cost: '心相 -12｜貢獻 +10', gain: '門派資產、名聲、住戶全體好感', why: '唐門經濟與人脈引擎。名聲 ≥ 20 易觸發孝敬唐門（+500兩＆+500資產）；還能觸發葉雲舟削劍/教劍（直接+5武學點！）與龍湘/福韞事件。' },
-      { name: '📜 講經堂・庶務', cat: 'stats', cost: '心相 -16｜貢獻 +12', gain: '學問 +1~2、修養 +1、三師兄好感、性情 -1', why: '早期快速堆學問（解鎖《孫子兵法》與醫書）與降性情走懦夫流的好去處，三師兄在唐門時收益最穩。' },
+      { name: '📜 講經堂・庶務', cat: 'stats', cost: '心相 -16｜貢獻 +12', gain: '學問 +1~2、修養 +1、三師兄好感、性情 -1', why: '早期快速堆學問（解鎖《孫子兵法》、提高第六感看破率）與降性情走懦夫流的好去處，三師兄在唐門時收益最穩。' },
       { name: '🧘 正心堂・冥想', cat: 'stats', cost: '心相 -8~-10', gain: '內力 +1~2、修養 +1~2、道德、解除內傷', why: '<strong>治癒「經脈閉塞/失魂落魄」唯一解！</strong>高心相（≥70）打坐每次療傷 +3（滿 10 痊癒），同時拉高內力與修養。' },
       { name: '🪓 後山・挑柴', cat: 'stats', cost: '心相 -20｜貢獻 +13', gain: '輕功、體力、性情 +1', why: '想往「莽夫」堆性情或補輕功/體力時去。<strong>警告：心相 ≤ 30 且輕功 &lt; 50 容易「踏崩岩壁」直接摔死進生死簿 08！</strong>' },
       { name: '🩺 藥鋪・坐診', cat: 'stats', cost: '心相 -2~-12｜貢獻 +10', gain: '道德 +1~2、煉丹 +5、銀兩、二師兄好感', why: '<strong>拉高道德成「好人/俠客」最穩設施！</strong>心相消耗極低，還能拿煉丹點與醫治各路人馬刷好感。' },
@@ -1532,23 +1905,23 @@
     bindPillGroup('facility-filters', 'all', v => renderFacilities(v));
     renderFacilities('all');
 
-    // ==================== TAB 5: SHOP TABLE ====================
+    // ==================== TAB 6: SHOP TABLE ====================
     const SHOP_BOOKS = [
-      { name: '《孫子兵法》', period: 'always', periodText: '每月常駐', price: '2,000', tier: 'S 必買', tierCls: 'soft-error c-error', desc: '學問+18、性情-6、<strong>戰術 Lv5</strong>。建立西武林盟的硬門檻，強化全體戰役戰術！需學問門檻（Lv0需20、高階需80）。' },
+      { name: '《孫子兵法》', period: 'always', periodText: '每月常駐', price: '2,000', tier: 'S 必買', tierCls: 'soft-error c-error', desc: '學問+18、性情-6、<strong>戰術 Lv5</strong>。建立西武林盟的硬門檻，強化全體戰役戰術（不動如山、徐如林、侵略如火）！需學問門檻（Lv0需20、高階需80）。' },
       { name: '《戰神語錄》', period: 'always', periodText: '每月常駐', price: '1,500', tier: 'S 嘴砲神書', tierCls: 'soft-error c-error', desc: '嘴力+20、儒學Lv2、<strong>技能「孟子曰」</strong>（敵憤怒時嘴攻變超強戰神語錄）。需先練滿《論語》儒學 Lv2！（小梅線慎練）' },
       { name: '《龜息功》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'S 限時必搶', tierCls: 'soft-error c-error', desc: '內力+5、防禦+10、四項性情修養往中庸收斂。前期最便宜實用的保命內功，過期就買不到！' },
       { name: '《江湖鬼蜮錄》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'A 暗器推薦', tierCls: 'soft-info c-info', desc: '暗器流前期必搶（也可透過行商「包袱被割」第2次免費拿）。性情偏降，極搭懦夫暗器流。' },
-      { name: '《八荒奪路逃》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'A 限時推薦', tierCls: 'soft-info c-info', desc: '輕功保命神書，早期便宜好練，輕功高可大幅降低被暗算與挑柴/偷窺摔死風險。' },
-      { name: '《備急千金要方》&amp;《傷寒雜病論》', period: 'y1', periodText: '1年4月～4年3月', price: '各 1,200', tier: 'S 劇情必買', tierCls: 'soft-error c-error', desc: '加學問＋<strong>醫術 Lv1（合稱醫術 Lv2）</strong>＋戰術「徐如林」。大量劇情救人檢定（救乞丐、救大師兄等）都吃醫術等級！' },
-      { name: '《點蒼劍譜》', period: 'y2', periodText: '2年1月～7月', price: '3,000', tier: 'A 刀劍推薦', tierCls: 'soft-info c-info', desc: '刀劍捅人流中盤主力劍法，限時半年，走刀劍流記得留錢入手。' },
-      { name: '《龍吟功》', period: 'y2', periodText: '2年3月～7月', price: '1,500', tier: 'A 內功/道學', tierCls: 'soft-info c-info', desc: '優質內功並提供「道學」技能前置，撐高戰役內力回氣速度。' },
-      { name: '《金鐘罩》', period: 'y2', periodText: '2年10月～3年3月', price: '3,500', tier: 'S 團戰神技', tierCls: 'soft-error c-error', desc: '高防禦＋佛學＋<strong>戰役「不壞金身（金剛罩）」</strong>！團戰防暴斃神技（也可高道德刷福韞免費拿）。' },
+      { name: '《八荒奪路逃》', period: 'y1', periodText: '1年4月～2年2月', price: '900', tier: 'S 輕功神書', tierCls: 'soft-error c-error', desc: '數值效率超甜的輕功保命神書！輕功雙重影響迴避與暗器命中，過期就買不到。' },
+      { name: '《備急千金要方》&amp;《傷寒雜病論》', period: 'y1', periodText: '1年4月～4年3月', price: '各 1,200', tier: 'S 劇情必買', tierCls: 'soft-error c-error', desc: '加學問＋<strong>醫術 Lv1（合稱醫術 Lv2）</strong>＋戰術「徐如林」（回氣！）。大量劇情救人檢定都吃醫術等級！' },
+      { name: '《點蒼劍譜》', period: 'y2', periodText: '2年1月～7月', price: '3,000', tier: 'S 刀劍核心', tierCls: 'soft-error c-error', desc: '依輕功加刀劍＋連擊 ≥ 2 解鎖 <strong>12 氣絕招「點破雲關」</strong>，幾乎無限連壓不出嘴攻的敵人！' },
+      { name: '《龍吟功》', period: 'y2', periodText: '2年3月～7月', price: '1,500', tier: 'A 內功/道學', tierCls: 'soft-info c-info', desc: '優質內功並提供「道學」前置（夏侯蘭線推薦，小梅線別練），撐高戰役內力回氣。' },
+      { name: '《金鐘罩》', period: 'y2', periodText: '2年10月～3年3月', price: '3,500', tier: 'S 防禦神技', tierCls: 'soft-error c-error', desc: '防禦 +0.5×內力＋反傷＋<strong>戰役「不壞金身」</strong>！防禦減傷流核心（高道德刷福韞可免費拿）。' },
       { name: '《南宮心法》', period: 'y2', periodText: '2年10月～3年3月', price: '2,500', tier: 'A 頂級內功', tierCls: 'soft-info c-info', desc: '中後期極強內功，大幅拉高內力與戰鬥續航。' },
-      { name: '《江湖鬼蜮錄．續》', period: 'y2', periodText: '2年10月～3年3月', price: '900', tier: 'A 暗器核心', tierCls: 'soft-info c-info', desc: '給暗器技能「核棗釘 Lv1」並降性情，暗器毒殺流第二年必收。' },
+      { name: '《江湖鬼蜮錄．續》', period: 'y2', periodText: '2年10月～3年3月', price: '900', tier: 'A 嘴砲/暗器', tierCls: 'soft-info c-info', desc: '給技能<strong>「核棗釘 Lv1」</strong>（嘴攻追加暗器傷害！）並降性情，暗器嘴攻流必收。' },
       { name: '《楊家練兵操》', period: 'y2', periodText: '2年10月～3年3月', price: '900', tier: 'A 補戰術', tierCls: 'soft-info c-info', desc: '便宜實惠的戰術類秘笈，若學問不夠吃滿《孫子兵法》，用這本來補齊戰術 Lv5 門檻！' },
-      { name: '《流星劍譜》', period: 'y3', periodText: '3年4月～4年3月', price: '3,500', tier: 'S 終盤核彈', tierCls: 'soft-error c-error', desc: '練滿解鎖<strong>「颯踏流星劍」：決鬥第 1 回合攻擊力增加 3 倍（＝造成 4 倍傷害！）</strong>，莽夫捅人流終極核爆！' },
-      { name: '《五毒秘錄》', period: 'y3', periodText: '3年4月～4年3月', price: '3,000', tier: 'S 毒殺終極', tierCls: 'soft-error c-error', desc: '暗器毒殺流第三年核心大書，大幅強化用毒與抗毒能力。' },
-      { name: '《君子論劍》&amp;《歷戰血書》', period: 'y3', periodText: '3年4月～4年3月', price: '各 2,500', tier: 'A 終盤補強', tierCls: 'soft-info c-info', desc: '《君子論劍》給儒學與「君子風」；《歷戰血書》強化決戰輸出，趁第三年八月四師兄半價回饋一併掃貨！' }
+      { name: '《流星劍譜》', period: 'y3', periodText: '3年4月～4年3月', price: '3,500', tier: 'S 終盤核彈', tierCls: 'soft-error c-error', desc: '練滿解鎖<strong>「颯踏流星劍」：決鬥第 1 回合 4 倍傷害！</strong>另附「疾如風」，莽夫捅人流終極核爆！' },
+      { name: '《五毒秘錄》', period: 'y3', periodText: '3年4月～4年3月', price: '3,000', tier: 'A 醫術/用毒', tierCls: 'soft-info c-info', desc: '快速補醫術與強化用毒抗毒（注意：捅人上毒劑量偏低，主用途是醫術＋毒殺補強）。' },
+      { name: '《君子論劍》&amp;《歷戰血書》', period: 'y3', periodText: '3年4月～4年3月', price: '各 2,500', tier: 'A 終盤補強', tierCls: 'soft-info c-info', desc: '《歷戰血書》全屬性極肥＋戰術Lv1＋難知如陰（依戰術加嘴力）；趁第三年八月四師兄半價回饋一併掃貨！' }
     ];
 
     function renderShop(period = 'all') {
